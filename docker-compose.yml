@@ -1,0 +1,97 @@
+# ScoreVision - ambiente de desenvolvimento
+#
+# Todas as portas são publicadas SOMENTE em 127.0.0.1 (não ficam expostas na rede).
+# Credenciais vêm do arquivo .env na raiz (copie de .env.example). Sem valor, o compose
+# falha com uma mensagem clara em vez de usar uma senha padrão.
+#
+# Uso:
+#   docker compose up -d                      # postgres + redis
+#   docker compose --profile tools up -d      # + pgAdmin e Redis Commander (opcional)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scorevision-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env (veja .env.example)}
+      POSTGRES_DB: ${DB_NAME:-scorevision}
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=C"
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    networks:
+      - scorevision-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-scorevision}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: scorevision-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - scorevision-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Opcional (profile "tools"): interface web do PostgreSQL
+  pgadmin:
+    image: dpage/pgadmin4:8
+    profiles: ["tools"]
+    container_name: scorevision-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@scorevision.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Defina PGADMIN_PASSWORD no arquivo .env para usar o pgAdmin}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - scorevision-network
+    depends_on:
+      - postgres
+
+  # Opcional (profile "tools"): interface web do Redis
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    profiles: ["tools"]
+    container_name: scorevision-redis-commander
+    restart: unless-stopped
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+      - HTTP_USER=${REDIS_COMMANDER_USER:-admin}
+      - HTTP_PASSWORD=${REDIS_COMMANDER_PASSWORD:?Defina REDIS_COMMANDER_PASSWORD no arquivo .env para usar o Redis Commander}
+    ports:
+      - "127.0.0.1:8081:8081"
+    networks:
+      - scorevision-network
+    depends_on:
+      - redis
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  scorevision-network:
+    driver: bridge

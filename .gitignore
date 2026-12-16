@@ -1,0 +1,60 @@
+# ============================================
+# ScoreVision - .gitignore
+# ============================================
+
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+*.pem*
+*.key*
+*serviceAccount.json*
+*-firebase-adminsdk-*.json*
+*google-services.json*
+*GoogleService-Info.plist*
+*credentials.json*
+*secrets.*
+.firebase/
+firebase-debug.log*
+firebase-export-*/
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+.cache/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript / compilados
+*.tsbuildinfo
+
+# Editor e sistema
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Dados locais (bancos, dumps, backups)
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.bak
+!database/*.sql
+uploads/
+
+# Vercel / deploy local
+.vercel
+
+# Misc
+.pnp
+.pnp.js

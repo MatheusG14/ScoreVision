@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "dev": "scorevision-dev",
+    "prod": "scorevision-prod"
+  }
+}
