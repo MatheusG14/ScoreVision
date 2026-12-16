@@ -1,0 +1,37 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "jogos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "dataUtc", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "jogos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ligaId", "order": "ASCENDING" },
+        { "fieldPath": "dataUtc", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "favoritos",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "tipo", "order": "ASCENDING" },
+        { "fieldPath": "criadoEm", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "jogos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "dataUtc", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

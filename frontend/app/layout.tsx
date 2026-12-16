@@ -1,0 +1,57 @@
+import type { Metadata, Viewport } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { ThemeProvider } from '@/components/ThemeProvider'
+import Header from '@/components/Header'
+import { BottomNav } from '@/components/layout/BottomNav'
+import { Onboarding } from '@/components/Onboarding'
+import { AuthProvider } from '@/components/AuthProvider'
+
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
+  title: 'ScoreVision - Acompanhe futebol em tempo real',
+  description: 'Plataforma de monitoramento de futebol com placares ao vivo, estatísticas, escalações e análises inteligentes.',
+  keywords: 'futebol, placar, ao vivo, estatísticas, Brasileirão, Premier League, Champions League',
+  authors: [{ name: 'ScoreVision' }],
+  openGraph: {
+    title: 'ScoreVision - Acompanhe futebol em tempo real',
+    description: 'Plataforma de monitoramento de futebol com placares ao vivo, estatísticas, escalações e análises inteligentes.',
+    type: 'website',
+    locale: 'pt_BR',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ScoreVision - Acompanhe futebol em tempo real',
+    description: 'Plataforma de monitoramento de futebol com placares ao vivo, estatísticas, escalações e análises inteligentes.',
+  },
+  manifest: '/manifest.json',
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0ea5e9',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="pt-BR" suppressHydrationWarning>
+      <body className={inter.className}>
+        <ThemeProvider>
+          <AuthProvider>
+          <Header />
+          <div className="pb-24 md:pb-20">{children}</div>
+          <BottomNav />
+          <Onboarding />
+          </AuthProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}

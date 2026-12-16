@@ -1,0 +1,38 @@
+rules_version = '2';
+
+// ============================================
+// ScoreVision - Storage Security Rules
+// ============================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuth() { return request.auth != null; }
+    function isOwner(uid) { return isAuth() && request.auth.uid == uid; }
+    function isAdmin() { return isAuth() && request.auth.token.admin == true; }
+    function isImage() { return request.resource.contentType.matches('image/.*'); }
+
+    // Avatar do usuário: só o dono, máx 2MB, image/*
+    match /avatares/{uid}/{file} {
+      allow read: if true; // avatar pode aparecer em contexto público
+      allow write: if isOwner(uid) && isImage()
+        && request.resource.size < 2 * 1024 * 1024;
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    // Escudos e logos: leitura pública, escrita só Functions/admin
+    match /escudos/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /logos/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Negar todo o resto
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

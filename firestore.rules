@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// ============================================
+// ScoreVision - Firestore Security Rules
+// Princípio: deny by default. Dados de futebol
+// são somente leitura para clientes — escrita
+// exclusiva via Admin SDK (Cloud Functions).
+// ============================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuth() { return request.auth != null; }
+    function isOwner(uid) { return isAuth() && request.auth.uid == uid; }
+    function isAdmin() {
+      return isAuth() && request.auth.token.admin == true;
+    }
+    function tamanhoOk(campo, max) {
+      return !(campo in request.resource.data) ||
+             (request.resource.data[campo] is string &&
+              request.resource.data[campo].size() <= max);
+    }
+
+    // ---------- Usuários ----------
+    match /usuarios/{uid} {
+      // Dono lê e escreve o próprio perfil; plano/claims NUNCA pelo cliente
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+             'nome', 'email', 'fotoUrl', 'timeDoCoracao',
+             'preferencias', 'criadoEm', 'atualizadoEm'
+           ])
+        && tamanhoOk('nome', 100)
+        && tamanhoOk('fotoUrl', 500)
+        && tamanhoOk('timeDoCoracao', 100)
+        && (!('preferencias' in request.resource.data) ||
+            request.resource.data.preferencias.keys().hasOnly(['tema', 'notificacoes']));
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['plano', 'role', 'claims', 'uid'])
+        && tamanhoOk('nome', 100)
+        && tamanhoOk('fotoUrl', 500)
+        && tamanhoOk('timeDoCoracao', 100);
+      allow delete: if isOwner(uid) || isAdmin();
+
+      // Favoritos do usuário
+      match /favoritos/{favId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['tipo', 'refId', 'criadoEm'])
+          && request.resource.data.tipo in ['time', 'liga', 'jogo']
+          && request.resource.data.refId is string
+          && request.resource.data.refId.size() <= 100;
+      }
+
+      // Análises salvas pelo usuário
+      match /analisesSalvas/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['jogoId', 'conteudo', 'criadoEm'])
+          && request.resource.data.jogoId is string
+          && request.resource.data.conteudo is string
+          && request.resource.data.conteudo.size() <= 20000;
+      }
+
+      // Tokens de dispositivos para push (FCM)
+      match /dispositivos/{token} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['token', 'plataforma', 'atualizadoEm'])
+          && request.resource.data.token is string
+          && request.resource.data.token.size() <= 500;
+      }
+    }
+
+    // ---------- Dados de futebol: leitura pública, escrita só Functions ----------
+    match /ligas/{ligaId} {
+      allow read: if true;
+      allow write: if isAdmin(); // Functions usam Admin SDK (ignora rules)
+    }
+    match /times/{timeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /jogos/{jogoId} {
+      allow read: if true;
+      allow write: if isAdmin();
+      match /{sub=**} { allow read: if true; allow write: if isAdmin(); }
+    }
+    match /classificacoes/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /analisesIA/{docId} {
+      allow read: if true; // cache compartilhado de análises
+      allow write: if isAdmin();
+    }
+
+    // ---------- Config do app ----------
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Negar tudo o mais
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

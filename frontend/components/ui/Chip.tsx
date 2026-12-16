@@ -1,0 +1,40 @@
+'use client'
+
+import { cn } from '@/lib/utils'
+
+interface ChipProps {
+  children: React.ReactNode
+  active?: boolean
+  onClick?: () => void
+  /** Ex.: "live" para destaque vermelho pulsante */
+  variant?: 'default' | 'live'
+  className?: string
+}
+
+/** Chip de filtro — usado nos filtros de Partidas e seletores */
+export function Chip({ children, active, onClick, variant = 'default', className }: ChipProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200',
+        active
+          ? variant === 'live'
+            ? 'border-red-500 bg-red-500 text-white'
+            : 'border-primary-600 bg-primary-600 text-white'
+          : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-600',
+        className
+      )}
+    >
+      {variant === 'live' && active && (
+        <span className="relative flex h-1.5 w-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+        </span>
+      )}
+      {children}
+    </button>
+  )
+}
