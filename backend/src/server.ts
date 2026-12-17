@@ -85,14 +85,19 @@ const start = async () => {
     await fastify.listen({ port, host: '0.0.0.0' });
     fastify.log.info(`Servidor API rodando na porta ${port}`);
 
-    // Iniciar servidor Socket.IO em porta separada
-    const wsPort = parseInt(process.env.WS_PORT || '3002');
-    const httpServer = createServer();
-    initializeSocketIO(httpServer);
-
-    httpServer.listen(wsPort, '0.0.0.0', () => {
-      fastify.log.info(`Servidor WebSocket rodando na porta ${wsPort}`);
-    });
+    // WebSocket: porta separada (dev) ou mesma porta da API (produção,
+    // ex.: Railway só expõe uma porta por serviço)
+    const wsPort = process.env.WS_PORT;
+    if (wsPort) {
+      const httpServer = createServer();
+      initializeSocketIO(httpServer);
+      httpServer.listen(parseInt(wsPort), '0.0.0.0', () => {
+        fastify.log.info(`Servidor WebSocket rodando na porta ${wsPort}`);
+      });
+    } else {
+      initializeSocketIO(fastify.server);
+      fastify.log.info('Socket.IO anexado à porta da API');
+    }
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
