@@ -45,6 +45,17 @@ function gravar(f: Favoritos) {
   }
 }
 
+/** Garante que um time está nos favoritos (sem remover). Uso: "meu time". */
+export function garantirTimeFavorito(id: number) {
+  const f = ler()
+  if (f.times.includes(id)) return
+  const next = { ...f, times: [...f.times, id] }
+  gravar(next)
+  import('./firebase/favoritosSync').then((m) =>
+    m.sincronizarFavoritoNaNuvem('time', id, true)
+  ).catch(() => {})
+}
+
 export function useFavoritos() {
   const [favoritos, setFavoritos] = useState<Favoritos>(VAZIO)
   const [montado, setMontado] = useState(false)

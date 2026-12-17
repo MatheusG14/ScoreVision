@@ -198,7 +198,14 @@ export async function updateLiveMatch(
 
 // Buscar partidas de um time
 export async function getMatchesByTeam(teamId: number, limit: number = 20): Promise<Match[]> {
-  const queryText = `
+  const base = `
+    FROM matches m
+    JOIN leagues l ON m.league_id = l.id
+    JOIN teams ht ON m.home_team_id = ht.id
+    JOIN teams at ON m.away_team_id = at.id
+    WHERE (m.home_team_id = $1 OR m.away_team_id = $1)
+  `;
+  const select = `
     SELECT
       m.*,
       l.name as league_name,
@@ -208,15 +215,23 @@ export async function getMatchesByTeam(teamId: number, limit: number = 20): Prom
       ht.logo_url as home_team_logo,
       at.name as away_team_name,
       at.logo_url as away_team_logo
-    FROM matches m
-    JOIN leagues l ON m.league_id = l.id
-    JOIN teams ht ON m.home_team_id = ht.id
-    JOIN teams at ON m.away_team_id = at.id
-    WHERE m.home_team_id = $1 OR m.away_team_id = $1
-    ORDER BY m.scheduled_date DESC
-    LIMIT $2
   `;
-  return await query<Match>(queryText, [teamId, limit]);
+  // Ao vivo primeiro, depois os próximos (mais próximos no topo),
+  // e por fim os resultados recentes — evita que uma temporada
+  // inteira de fixtures "empurre" o próximo jogo para fora do limite.
+  const [proximos, recentes] = await Promise.all([
+    query<Match>(
+      `${select} ${base} AND m.status IN ('NS', 'PENDING', 'LIVE', 'HT')
+       ORDER BY m.scheduled_date ASC LIMIT $2`,
+      [teamId, limit]
+    ),
+    query<Match>(
+      `${select} ${base} AND m.status NOT IN ('NS', 'PENDING', 'LIVE', 'HT')
+       ORDER BY m.scheduled_date DESC LIMIT $2`,
+      [teamId, limit]
+    ),
+  ]);
+  return [...proximos, ...recentes];
 }
 
 // Buscar partidas de uma liga
