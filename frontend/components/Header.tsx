@@ -53,7 +53,6 @@ export default function Header() {
               className="h-11 w-11 text-brand-deep dark:text-white"
               role="img"
               aria-label="ScoreVision"
-              draggable={false}
             >
               <g transform="translate(25 25) scale(.8)">
                 <g fill="none" stroke="currentColor" strokeWidth={18} strokeLinecap="round">
