@@ -8,7 +8,6 @@ import { Chip } from '@/components/ui/Chip'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { useFavoritos } from '@/lib/favorites'
-import { USE_MOCK, mockLeagues } from '@/lib/mock/data'
 import { cn } from '@/lib/utils'
 
 const GRUPOS_CONTINENTE: { id: string; label: string; paises: string[] }[] = [
@@ -35,8 +34,7 @@ export default function LigasPage() {
   const { favoritos, isLigaFavorita, alternarLiga } = useFavoritos()
 
   useEffect(() => {
-    const fetch = USE_MOCK ? Promise.resolve({ leagues: mockLeagues }) : getLeagues()
-    fetch
+    getLeagues()
       .then((d) => setLeagues(d.leagues || []))
       .catch(() => setError(true))
       .finally(() => setLoading(false))

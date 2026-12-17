@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation'
-import { mockMatchesHoje } from '@/lib/mock/data'
+import { staticIds } from '@/lib/staticParams'
 
 export function generateStaticParams() {
-  return mockMatchesHoje.map((m) => ({ id: String(m.id) }))
+  return staticIds(100)
 }
 
 export default function MatchRedirect({ params }: { params: { id: string } }) {

@@ -10,7 +10,6 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { usePolling } from '@/lib/usePolling'
 import { categoriaStatus } from '@/lib/status'
-import { USE_MOCK, mockDetalheJogo, mockPartidasPorData } from '@/lib/mock/data'
 import { getTodayDate } from '@/lib/utils'
 
 interface JogoComEscalacao {
@@ -28,23 +27,14 @@ export default function EscalacoesPage() {
     setLoading(true)
     setError(null)
     try {
-      let partidas: Match[] = []
-      if (USE_MOCK) {
-        partidas = mockPartidasPorData(getTodayDate())
-      } else {
-        const d = await getMatchesByDate(getTodayDate())
-        partidas = d.matches || []
-      }
+      const d = await getMatchesByDate(getTodayDate())
+      const partidas: Match[] = d.matches || []
 
       // Busca escalações apenas de jogos que podem tê-las (não cancelados/adiados)
       const elegiveis = partidas.filter((m) => !['AWD', 'CANCELLED'].includes(m.status))
 
       const resultados = await Promise.allSettled(
         elegiveis.map(async (m) => {
-          if (USE_MOCK) {
-            const d = mockDetalheJogo(m.id)
-            return { match: m, lineups: d.lineups as Lineup[] }
-          }
           const d = await getMatchLineups(m.id)
           const lineups = (d.lineups || []) as Lineup[]
           return lineups.length > 0 ? { match: m, lineups } : null

@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation'
-import { mockLeagues } from '@/lib/mock/data'
+import { staticIds } from '@/lib/staticParams'
 
 export function generateStaticParams() {
-  return mockLeagues.map((l) => ({ id: String(l.id) }))
+  return staticIds(60)
 }
 
 export default function LeagueRedirect({ params }: { params: { id: string } }) {

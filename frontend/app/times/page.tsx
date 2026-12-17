@@ -8,7 +8,6 @@ import { Chip } from '@/components/ui/Chip'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { useFavoritos } from '@/lib/favorites'
-import { USE_MOCK, mockLeagues, mockTeams } from '@/lib/mock/data'
 import { cn } from '@/lib/utils'
 
 export default function TimesPage() {
@@ -23,14 +22,7 @@ export default function TimesPage() {
 
   useEffect(() => {
     let mounted = true
-    const timesFetch = USE_MOCK
-      ? Promise.resolve({ teams: Object.values(mockTeams) })
-      : getTeams()
-    const ligasFetch = USE_MOCK
-      ? Promise.resolve({ leagues: mockLeagues })
-      : getLeagues()
-
-    Promise.all([timesFetch, ligasFetch])
+    Promise.all([getTeams(), getLeagues()])
       .then(([t, l]) => {
         if (!mounted) return
         setTeams(t.teams || [])

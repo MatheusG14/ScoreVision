@@ -3,8 +3,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { perguntarIA, type RespostaIA, type ResultadoIA } from '@/lib/ia'
-import { mockPartidasPorData } from '@/lib/mock/data'
-import { USE_MOCK } from '@/lib/mock/data'
 import { getMatchesByDate } from '@/lib/api'
 import { categoriaStatus } from '@/lib/status'
 import { cn } from '@/lib/utils'
@@ -91,10 +89,9 @@ export default function PaginaIA() {
     setCarregando(false)
   }, [carregando])
 
-  // Jogos do dia: mock ou API real
+  // Jogos do dia: somente dados reais da API
   const [jogosDia, setJogosDia] = useState<JogoResumo[]>([])
   useEffect(() => {
-    if (USE_MOCK) { setJogosDia(mockPartidasPorData()); return }
     const hoje = new Date().toISOString().split('T')[0]
     getMatchesByDate(hoje).then((r) => setJogosDia(r.matches || [])).catch(() => setJogosDia([]))
   }, [])
@@ -225,7 +222,7 @@ export default function PaginaIA() {
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" /></svg>
           </button>
         </div>
-        <p className="mt-1 text-center text-[10px] text-gray-400">Análise gerada por IA. Pode conter imprecisões.</p>
+        <p className="mt-1 text-center text-[10px] text-gray-400">Estimativa gerada por IA a partir dos dados disponíveis. Pode conter imprecisões.</p>
       </form>
     </main>
   )

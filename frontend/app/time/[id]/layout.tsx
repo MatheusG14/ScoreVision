@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { mockTeams } from '@/lib/mock/data'
+import { staticIds } from '@/lib/staticParams'
 
 export function generateStaticParams() {
-  return Object.keys(mockTeams).map((id) => ({ id }))
+  return staticIds(100)
 }
 
 export default function TimeLayout({ children }: { children: ReactNode }) {

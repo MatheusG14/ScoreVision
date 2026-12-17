@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import {
   getLeagueById,
+  getLeagueStandings,
   getLeagueTopScorers,
   getMatchesByLeague,
-  getTeams,
   League,
   Match,
   Team,
@@ -20,7 +20,6 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { SecaoClassificacao } from '@/components/SecaoClassificacao'
 import { useFavoritos } from '@/lib/favorites'
-import { USE_MOCK, mockLeagues, mockMatchesHoje, mockTeams } from '@/lib/mock/data'
 
 type TabType = 'jogos' | 'classificacao' | 'artilheiros' | 'times'
 
@@ -45,28 +44,46 @@ export default function LigaPage() {
     setLoading(true)
     setError(false)
 
-    const base = USE_MOCK
-      ? Promise.resolve({ league: mockLeagues.find((l) => l.id === ligaId) ?? null })
-      : getLeagueById(ligaId)
+    const base = getLeagueById(ligaId)
 
     Promise.all([
       base,
-      USE_MOCK
-        ? Promise.resolve({ matches: mockMatchesHoje.filter((m) => m.league_id === ligaId) })
-        : getMatchesByLeague(ligaId).catch(() => ({ matches: [] })),
-      USE_MOCK
-        ? Promise.resolve({ topScorers: [] })
-        : getLeagueTopScorers(ligaId).catch(() => ({ topScorers: [] })),
-      USE_MOCK
-        ? Promise.resolve({ teams: Object.values(mockTeams).filter((t) => t.country === 'Brasil') })
-        : getTeams().catch(() => ({ teams: [] })),
+      getMatchesByLeague(ligaId).catch(() => ({ matches: [] })),
+      getLeagueStandings(ligaId).catch(() => ({ standings: [] })),
+      getLeagueTopScorers(ligaId).catch(() => ({ topScorers: [] })),
     ])
-      .then(([ligaData, matchesData, scorersData, teamsData]) => {
+      .then(([ligaData, matchesData, standingsData, scorersData]) => {
         if (!mounted) return
+        const ms = matchesData.matches || []
+        const st = standingsData.standings || []
         setLeague(ligaData.league)
-        setMatches(matchesData.matches || [])
+        setMatches(ms)
         setScorers(scorersData.topScorers || [])
-        setTeams(teamsData.teams || [])
+        // Times da liga: da classificação; se vazia (ex.: copa), dos jogos
+        const timesMap = new Map<number, Team>()
+        for (const s of st) {
+          if (s.team_id && !timesMap.has(s.team_id)) {
+            timesMap.set(s.team_id, {
+              id: s.team_id, api_id: s.team_id, name: s.team_name || `Time ${s.team_id}`,
+              code: s.team_code, logo_url: s.team_logo, country: ligaData.league?.country,
+              created_at: '', updated_at: '',
+            })
+          }
+        }
+        for (const m of ms) {
+          for (const [tid, nome, logo] of [
+            [m.home_team_id, m.home_team_name, m.home_team_logo],
+            [m.away_team_id, m.away_team_name, m.away_team_logo],
+          ] as const) {
+            if (tid && nome && !timesMap.has(tid)) {
+              timesMap.set(tid, {
+                id: tid, api_id: tid, name: nome, logo_url: logo,
+                country: ligaData.league?.country, created_at: '', updated_at: '',
+              })
+            }
+          }
+        }
+        setTeams([...timesMap.values()])
       })
       .catch(() => mounted && setError(true))
       .finally(() => mounted && setLoading(false))

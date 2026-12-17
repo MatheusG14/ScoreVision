@@ -14,7 +14,6 @@ import { ChaveamentoView } from '@/components/ChaveamentoView'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useFavoritos } from '@/lib/favorites'
-import { USE_MOCK, mockClassificacao, mockMatchesHoje } from '@/lib/mock/data'
 import { formatoParaLiga, zonasParaLiga } from '@/lib/standings'
 import { cn } from '@/lib/utils'
 
@@ -47,23 +46,11 @@ export function SecaoClassificacao({ league, temporada }: Props) {
     setLoading(true)
     setErroFatal(false)
 
-    const fetchStandings = USE_MOCK
-      ? Promise.resolve({
-          standings: mockClassificacao(league.id),
-          meta: {
-            status: (mockClassificacao(league.id).length ? 'ok' : 'empty') as StandingsMeta['status'],
-            source: 'db' as const,
-          },
-        })
-      : getLeagueStandings(league.id, temporada)
+    const fetchStandings = getLeagueStandings(league.id, temporada)
 
     const precisaChaveamento = formato !== 'table'
     const fetchMatches = precisaChaveamento
-      ? USE_MOCK
-        ? Promise.resolve({
-            matches: mockMatchesHoje.filter((m) => m.league_id === league.id),
-          })
-        : getMatchesByLeague(league.id).catch(() => ({ matches: [] }))
+      ? getMatchesByLeague(league.id).catch(() => ({ matches: [] }))
       : Promise.resolve({ matches: [] })
 
     Promise.all([fetchStandings, fetchMatches])

@@ -1,11 +1,9 @@
 // ============================================
 // ScoreVision - Cliente da análise por IA
 // Chama o proxy do backend (POST /api/ia/analise).
-// Com USE_MOCK, gera respostas locais sem backend.
+// Sem mock: se o backend falhar, retorna erro e a UI
+// mostra "Indisponível" — nunca gera dados inventados.
 // ============================================
-
-import { USE_MOCK, mockPartidasPorData } from './mock/data'
-import { categoriaStatus } from './status'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
@@ -35,7 +33,7 @@ export interface RespostaIA {
 
 export interface ResultadoIA<T> {
   dados: T | null
-  fonte: 'ia' | 'template' | 'cache' | 'mock'
+  fonte: 'ia' | 'template' | 'cache'
   erro?: string
 }
 
@@ -55,68 +53,10 @@ async function postAnalise<T>(body: Record<string, unknown>): Promise<ResultadoI
   }
 }
 
-/** Mock local quando USE_MOCK=true ou backend falha — nunca inventa dados, usa os mocks */
-function analiseMockJogo(jogoId: number): AnaliseJogo {
-  const jogos = mockPartidasPorData()
-  const jogo = jogos.find((j) => j.id === jogoId) ?? jogos[0]
-  if (!jogo) {
-    return {
-      resumo: 'Não há dados suficientes para analisar esta partida no momento.',
-      pontos_chave: [], melhor_casa: [], melhor_fora: [], probabilidades: null,
-      momento: 'pre_jogo', base_dados: [], atualizado_em: new Date().toISOString(),
-    }
-  }
-  const cat = categoriaStatus(jogo.status)
-  const momento = cat === 'finalizado' ? 'pos_jogo' : cat === 'ao_vivo' ? 'ao_vivo' : 'pre_jogo'
-  const hc = jogo.home_score ?? 0
-  const ac = jogo.away_score ?? 0
-  const resumo = momento === 'pos_jogo'
-    ? `Partida finalizada: ${jogo.home_team_name ?? 'Mandante'} ${hc} x ${ac} ${jogo.away_team_name ?? 'Visitante'}.`
-    : momento === 'ao_vivo'
-      ? `Jogo em andamento: ${jogo.home_team_name} ${hc} x ${ac} ${jogo.away_team_name}.`
-      : `Partida agendada: ${jogo.home_team_name} x ${jogo.away_team_name}.`
-  return {
-    resumo,
-    pontos_chave: [
-      `Status: ${jogo.status}${jogo.minute ? ` (${jogo.minute}')` : ''}`,
-      jogo.league_name ? `Campeonato: ${jogo.league_name}` : '',
-      jogo.stadium ? `Estádio: ${jogo.stadium}` : '',
-    ].filter(Boolean),
-    melhor_casa: [], melhor_fora: [],
-    probabilidades: null,
-    momento,
-    base_dados: ['dados mockados'],
-    atualizado_em: new Date().toISOString(),
-  }
-}
-
-function respostaMock(pergunta: string): RespostaIA {
-  const jogos = mockPartidasPorData()
-  const aoVivo = jogos.filter((j) => categoriaStatus(j.status) === 'ao_vivo')
-  const q = pergunta.toLowerCase()
-  let resposta: string
-  if (q.includes('vivo') || q.includes('agora')) {
-    resposta = aoVivo.length
-      ? `Neste momento há ${aoVivo.length} jogo(s) ao vivo: ${aoVivo.slice(0, 3).map((j) => `${j.home_team_name} ${j.home_score}x${j.away_score} ${j.away_team_name}`).join('; ')}.`
-      : 'Nenhum jogo ao vivo no momento. Confira os próximos em Partidas.'
-  } else if (q.includes('hoje')) {
-    resposta = `Hoje há ${jogos.length} jogos no calendário. ${aoVivo.length ? `${aoVivo.length} ao vivo.` : 'Nenhum ao vivo agora.'}`
-  } else {
-    resposta = `Baseado nos dados disponíveis: ${jogos.length} jogos hoje, ${aoVivo.length} ao vivo. Para análises detalhadas de uma partida, abra o jogo e toque em "Analisar com IA".`
-  }
-  return { resposta, pontos_chave: [], base_dados: ['dados mockados'], atualizado_em: new Date().toISOString() }
-}
-
 export async function analisarJogoIA(jogoId: number): Promise<ResultadoIA<AnaliseJogo>> {
-  if (USE_MOCK) return { dados: analiseMockJogo(jogoId), fonte: 'mock' }
-  const r = await postAnalise<AnaliseJogo>({ tipo: 'jogo', jogoId })
-  if (!r.dados) return { dados: analiseMockJogo(jogoId), fonte: 'mock', erro: r.erro }
-  return r
+  return postAnalise<AnaliseJogo>({ tipo: 'jogo', jogoId })
 }
 
 export async function perguntarIA(pergunta: string): Promise<ResultadoIA<RespostaIA>> {
-  if (USE_MOCK) return { dados: respostaMock(pergunta), fonte: 'mock' }
-  const r = await postAnalise<RespostaIA>({ tipo: 'pergunta', pergunta })
-  if (!r.dados) return { dados: respostaMock(pergunta), fonte: 'mock', erro: r.erro }
-  return r
+  return postAnalise<RespostaIA>({ tipo: 'pergunta', pergunta })
 }

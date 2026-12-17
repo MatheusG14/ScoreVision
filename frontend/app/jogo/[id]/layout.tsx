@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { mockMatchesHoje } from '@/lib/mock/data'
+import { staticIds } from '@/lib/staticParams'
 
-// Export estático (Firebase Hosting): gera shells para os jogos do mock.
-// Com backend real, ids fora desta lista caem no 404 estático.
+// Export estático (Firebase Hosting): shells para ids de jogo.
+// A página busca os dados reais na API no cliente.
 export function generateStaticParams() {
-  return mockMatchesHoje.map((m) => ({ id: String(m.id) }))
+  return staticIds(100)
 }
 
 export default function JogoLayout({ children }: { children: ReactNode }) {

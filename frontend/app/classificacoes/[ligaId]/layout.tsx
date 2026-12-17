@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { mockLeagues } from '@/lib/mock/data'
+import { staticIds } from '@/lib/staticParams'
 
 export function generateStaticParams() {
-  return mockLeagues.map((l) => ({ ligaId: String(l.id) }))
+  return staticIds(60, 'ligaId')
 }
 
 export default function ClassificacaoLigaLayout({ children }: { children: ReactNode }) {

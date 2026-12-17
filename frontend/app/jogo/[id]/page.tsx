@@ -18,7 +18,6 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { BottomSheet } from '@/components/ui/BottomSheet'
 import { CardAnalise } from '@/components/ia/CardAnalise'
 import { analisarJogoIA, type AnaliseJogo } from '@/lib/ia'
-import { USE_MOCK, mockDetalheJogo } from '@/lib/mock/data'
 import { cn } from '@/lib/utils'
 
 type TabType = 'resumo' | 'estatisticas' | 'escalacoes' | 'eventos' | 'confronto' | 'analise'
@@ -141,16 +140,6 @@ export default function JogoPage() {
       setLoading(true)
       setError(null)
       try {
-        if (USE_MOCK) {
-          const d = mockDetalheJogo(matchId)
-          if (isMounted) {
-            setMatch(d.match)
-            setEvents(d.eventos as any)
-            setStatistics(d.statistics as any)
-            setLineups(d.lineups as any)
-          }
-          return
-        }
         const data = await getMatchDetails(matchId)
         if (isMounted) {
           setMatch(data.match)
@@ -167,26 +156,22 @@ export default function JogoPage() {
 
     fetchDetails()
 
-    if (!USE_MOCK) {
-      initializeSocket()
-      joinMatch(matchId)
-      onMatchEvent(handleMatchEvent)
-      onStatsUpdate(handleStatsUpdate)
-    }
+    initializeSocket()
+    joinMatch(matchId)
+    onMatchEvent(handleMatchEvent)
+    onStatsUpdate(handleStatsUpdate)
 
     return () => {
       isMounted = false
-      if (!USE_MOCK) {
-        offMatchEvent(handleMatchEvent)
-        offStatsUpdate(handleStatsUpdate)
-        leaveMatch(matchId)
-      }
+      offMatchEvent(handleMatchEvent)
+      offStatsUpdate(handleStatsUpdate)
+      leaveMatch(matchId)
     }
   }, [matchId, handleMatchEvent, handleStatsUpdate])
 
   // Carrega confronto direto quando a aba é aberta
   useEffect(() => {
-    if (activeTab !== 'confronto' || !match || h2h.length > 0 || USE_MOCK) return
+    if (activeTab !== 'confronto' || !match || h2h.length > 0) return
     setLoadingH2h(true)
     Promise.all([
       getMatchesByTeam(match.home_team_id).catch(() => ({ matches: [] })),

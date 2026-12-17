@@ -6,7 +6,6 @@ import { getLeagues, League } from '@/lib/api'
 import Escudo from '@/components/Escudo'
 import { Chip } from '@/components/ui/Chip'
 import { SecaoClassificacao } from '@/components/SecaoClassificacao'
-import { USE_MOCK, mockLeagues } from '@/lib/mock/data'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -21,8 +20,7 @@ export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
   const [temporadaSel, setTemporadaSel] = useState<number | undefined>(temporada)
 
   useEffect(() => {
-    const fetch = USE_MOCK ? Promise.resolve({ leagues: mockLeagues }) : getLeagues()
-    fetch
+    getLeagues()
       .then((d) => {
         const ligas = d.leagues || []
         setLeagues(ligas)

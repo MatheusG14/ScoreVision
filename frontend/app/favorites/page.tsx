@@ -22,14 +22,6 @@ export default function FavoritesPage() {
       const saved = localStorage.getItem('scorevision_favorites')
       if (saved) {
         setFavorites(JSON.parse(saved))
-      } else {
-        // Dados de exemplo caso não haja favoritos salvos
-        setFavorites([
-          { id: 120, type: 'team', name: 'São Paulo', logo: 'https://media.api-sports.io/football/teams/120.png', extra: 'Brasileirão Série A' },
-          { id: 124, type: 'team', name: 'Flamengo', logo: 'https://media.api-sports.io/football/teams/124.png', extra: 'Brasileirão Série A' },
-          { id: 1001, type: 'player', name: 'Lucas Moura', logo: 'https://media.api-sports.io/football/players/1001.png', extra: 'São Paulo • Meio-campo' },
-          { id: 71, type: 'league', name: 'Brasileirão Série A', logo: 'https://media.api-sports.io/football/leagues/71.png', extra: 'Brasil' },
-        ])
       }
     } catch {
       setFavorites([])

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
+import { staticIds } from '@/lib/staticParams'
 
 // Sem dados mock de jogadores — a página depende do backend.
-// Geramos shells para ids genéricos; sem backend a página
-// mostra estado de erro/vazio no cliente.
+// Geramos shells para ids genéricos; fora da faixa cai no 404 estático.
 export function generateStaticParams() {
-  return Array.from({ length: 30 }, (_, i) => ({ id: String(i + 1) }))
+  return staticIds(100)
 }
 
 export default function PlayerLayout({ children }: { children: ReactNode }) {

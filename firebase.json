@@ -17,6 +17,14 @@
     "public": "frontend/out",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
+      { "source": "/jogo/**", "destination": "/jogo/1.html" },
+      { "source": "/match/**", "destination": "/match/1.html" },
+      { "source": "/team/**", "destination": "/team/1.html" },
+      { "source": "/time/**", "destination": "/time/1.html" },
+      { "source": "/league/**", "destination": "/league/1.html" },
+      { "source": "/liga/**", "destination": "/liga/1.html" },
+      { "source": "/player/**", "destination": "/player/1.html" },
+      { "source": "/classificacoes/**", "destination": "/classificacoes/1.html" },
       { "source": "**", "destination": "/index.html" }
     ],
     "headers": [

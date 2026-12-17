@@ -11,7 +11,6 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { useFavoritos } from '@/lib/favorites'
 import { categoriaStatus } from '@/lib/status'
-import { USE_MOCK, mockClassificacao, mockMatchesHoje, mockTeams } from '@/lib/mock/data'
 import { cn } from '@/lib/utils'
 
 type TabType = 'resumo' | 'jogos' | 'elenco' | 'estatisticas' | 'classificacao'
@@ -55,24 +54,15 @@ export default function TimePage() {
     setError(false)
 
     const run = async () => {
-      if (USE_MOCK) {
-        const t = mockTeams[teamId] ?? Object.values(mockTeams)[0]
-        const ms = mockMatchesHoje.filter(
-          (m) => m.home_team_id === t.id || m.away_team_id === t.id
-        )
-        return {
-          team: t,
-          matches: ms,
-          players: [],
-          standings: mockClassificacao(1).filter((s) => s.team_id === t.id),
-        }
-      }
       const data = await getTeamDetails(teamId)
-      // Classificação do Brasileirão (liga 1 no modelo mock / buscar via primeira liga do time)
+      // Classificação: busca a liga do time via primeira partida e usa a tabela dela
       let st: Standing[] = []
       try {
-        const sd = await getLeagueStandings(1)
-        st = (sd.standings || []).filter((s) => s.team_id === teamId)
+        const primeiraLiga = data.matches?.[0]?.league_id
+        if (primeiraLiga) {
+          const sd = await getLeagueStandings(primeiraLiga)
+          st = (sd.standings || []).filter((s) => s.team_id === teamId)
+        }
       } catch { /* sem classificação */ }
       return { team: data.team, matches: data.matches, players: data.players, standings: st }
     }

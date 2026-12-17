@@ -8,6 +8,7 @@
 import pino from 'pino';
 import { getJSON, setJSON, incr, expire } from '../db/redis';
 import { getProvider } from '../providers';
+import { getMatchById } from '../db/models/matches';
 import type {
   JogoNormalizado,
   EventoNormalizado,
@@ -144,7 +145,15 @@ function parseJson<T>(texto: string | null): T | null {
 /** Gera análise de uma partida. Usa cache por jogo+momento. */
 export async function analisarJogo(jogoId: number): Promise<{ analise: AnaliseJogo | null; fonte: 'ia' | 'template' | 'cache'; erro?: string }> {
   const provider = getProvider();
-  const jogoRes = await provider.getDetalhesJogo(jogoId);
+  // O front envia o id interno do banco; o provedor espera o api_id da API-Football.
+  // Resolve o api_id quando a partida está cadastrada; senão usa o valor recebido.
+  let apiMatchId = jogoId;
+  try {
+    const interna = await getMatchById(jogoId);
+    if (interna?.api_id) apiMatchId = interna.api_id;
+  } catch { /* segue com o id recebido */ }
+
+  const jogoRes = await provider.getDetalhesJogo(apiMatchId);
   if (!jogoRes.dados) return { analise: null, fonte: 'template', erro: jogoRes.erro || 'Partida não encontrada' };
   const jogo = jogoRes.dados;
   const momento = momentoDoJogo(jogo);
@@ -154,9 +163,9 @@ export async function analisarJogo(jogoId: number): Promise<{ analise: AnaliseJo
   if (cached) return { analise: cached, fonte: 'cache' };
 
   const [eventos, stats, escalacoes] = await Promise.all([
-    provider.getEventos(jogoId),
-    provider.getEstatisticas(jogoId),
-    provider.getEscalacoes(jogoId),
+    provider.getEventos(apiMatchId),
+    provider.getEstatisticas(apiMatchId),
+    provider.getEscalacoes(apiMatchId),
   ]);
 
   const contexto = contextoJogo(

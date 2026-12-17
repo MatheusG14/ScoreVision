@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation'
-import { mockTeams } from '@/lib/mock/data'
+import { staticIds } from '@/lib/staticParams'
 
 export function generateStaticParams() {
-  return Object.keys(mockTeams).map((id) => ({ id }))
+  return staticIds(100)
 }
 
 export default function TeamRedirect({ params }: { params: { id: string } }) {
