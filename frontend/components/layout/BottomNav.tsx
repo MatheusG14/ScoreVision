@@ -71,7 +71,17 @@ export function BottomNav() {
   const [visivel, setVisivel] = useState(true)
   const [maisAberto, setMaisAberto] = useState(false)
   const [aoVivo, setAoVivo] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(false)
   const ultimoY = useRef(0)
+
+  // "Reduzir movimento": usa o símbolo estático no botão IA
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const aplicar = () => setReducedMotion(mq.matches)
+    aplicar()
+    mq.addEventListener('change', aplicar)
+    return () => mq.removeEventListener('change', aplicar)
+  }, [])
 
   // Contador de jogos ao vivo (leve, pausa em aba oculta)
   const contar = useCallback(async () => {
@@ -106,17 +116,10 @@ export function BottomNav() {
     }
   }
 
-  const itemClass = (ativa: boolean, central = false) =>
+  const itemClass = (ativa: boolean) =>
     cn(
-      'relative flex flex-col items-center justify-center gap-0.5 rounded-full transition-all duration-200',
-      central
-        ? cn(
-            'h-14 w-14 -mt-7 bg-ink text-white shadow-lg shadow-ink/30 ring-4',
-            ativa ? 'ring-brand dark:ring-brand' : 'ring-white/90 dark:ring-midnight-900',
-            'dark:border dark:border-white/15'
-          )
-        : 'min-h-[44px] min-w-[44px] flex-1 px-1 py-1.5',
-      ativa && !central && 'bg-primary-500/10 text-brand-deep dark:bg-primary-400/10 dark:text-primary-300'
+      'relative flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 transition-all duration-200',
+      ativa && 'bg-primary-500/10 text-brand-deep dark:bg-primary-400/10 dark:text-primary-300'
     )
 
   return (
@@ -153,26 +156,32 @@ export function BottomNav() {
             )
           })}
 
-          {/* Botão central IA — símbolo da marca */}
+          {/* Botão central IA — símbolo da marca (64px) */}
           <Link
             href="/ia"
             aria-label="Análise com IA"
             aria-current={isAtiva(pathname, '/ia') ? 'page' : undefined}
-            className={cn(itemClass(isAtiva(pathname, '/ia'), true), 'mx-1')}
+            className="relative mx-1 -mt-8 flex flex-col items-center gap-1"
             onClick={() => navigator.vibrate && navigator.vibrate(10)}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/scorevision-icone-app.svg"
-              alt=""
-              aria-hidden="true"
-              className="h-10 w-10"
-              draggable={false}
-            />
-            <span className="sr-only">Análise com IA</span>
-            <span className="text-[10px] font-bold">IA</span>
+            <span
+              className={cn(
+                'flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-ink text-white shadow-lg shadow-ink/30 ring-4 transition-all duration-200 dark:border dark:border-white/15',
+                isAtiva(pathname, '/ia') ? 'ring-brand' : 'ring-white/90 dark:ring-midnight-900'
+              )}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={reducedMotion ? '/scorevision-icone-app.svg' : '/scorevision-ia-rgb.svg'}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover"
+                draggable={false}
+              />
+            </span>
+            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">IA</span>
             {/* Detalhe laranja da marca */}
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-signal ring-2 ring-white dark:ring-midnight-900" aria-hidden="true" />
+            <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-signal ring-2 ring-white dark:ring-midnight-900" aria-hidden="true" />
           </Link>
 
           {ITENS.slice(3).map((item) => {
