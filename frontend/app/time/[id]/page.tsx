@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
 import { useFavoritos } from '@/lib/favorites'
 import { useMeuTime } from '@/lib/meuTime'
+import { useToast } from '@/components/ui/Toast'
 import { categoriaStatus } from '@/lib/status'
 import { cn } from '@/lib/utils'
 
@@ -48,6 +49,7 @@ export default function TimePage() {
   const [error, setError] = useState(false)
   const { isTimeFavorito, alternarTime } = useFavoritos()
   const { meuTime, definirPrincipal } = useMeuTime()
+  const toast = useToast()
 
   useEffect(() => {
     if (isNaN(teamId)) return
@@ -144,7 +146,7 @@ export default function TimePage() {
               </span>
             ) : (
               <button
-                onClick={() => definirPrincipal(teamId)}
+                onClick={() => { definirPrincipal(teamId); toast(`${team.name_pt || team.name} é seu time agora`, 'ok') }}
                 className="min-h-[44px] rounded-xl border border-line bg-white px-3 text-xs font-bold text-brand-deep transition-colors hover:bg-slate-50 dark:border-white/10 dark:bg-midnight-850 dark:text-primary-300 dark:hover:bg-white/5"
               >
                 Definir como meu time

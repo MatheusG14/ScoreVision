@@ -254,6 +254,25 @@ body {
   animation: fade-in 0.2s ease-out;
 }
 
+/* BottomSheet — entrada com mola suave (280ms), saída mais rápida (150ms) */
+@keyframes bs-in {
+  from { transform: translateY(102%); }
+  to { transform: translateY(0); }
+}
+
+.animate-bs-in {
+  animation: bs-in 0.28s cubic-bezier(0.32, 1.2, 0.45, 1) both;
+}
+
+@keyframes bs-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(102%); }
+}
+
+.animate-bs-out {
+  animation: bs-out 0.15s ease-in both;
+}
+
 /* Scrollbar personalizada */
 ::-webkit-scrollbar {
   width: 8px;

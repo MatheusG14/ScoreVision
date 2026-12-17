@@ -6,6 +6,7 @@ import Header from '@/components/Header'
 import { BottomNav } from '@/components/layout/BottomNav'
 import { Onboarding } from '@/components/Onboarding'
 import { AuthProvider } from '@/components/AuthProvider'
+import { ToastProvider } from '@/components/ui/Toast'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -34,6 +35,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Sem maximum-scale/user-scalable=no: preserva o zoom de acessibilidade
   viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
   themeColor: [
     { media: '(prefers-color-scheme: dark)', color: '#0B2A4A' },
     { color: '#F8FAFC' },
@@ -50,10 +52,12 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider>
           <AuthProvider>
+          <ToastProvider>
           <Header />
           <div className="pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-[calc(6rem+env(safe-area-inset-bottom))]">{children}</div>
           <BottomNav />
           <Onboarding />
+          </ToastProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

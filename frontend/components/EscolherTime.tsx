@@ -5,6 +5,7 @@ import { getTeams, Team } from '@/lib/api'
 import Escudo from '@/components/Escudo'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { marcarEscolhaTime } from '@/lib/meuTime'
+import { BottomSheet } from '@/components/ui/BottomSheet'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -46,8 +47,6 @@ export function EscolherTime({ aberto, onFechar, onEscolher, titulo = 'Escolha s
     ).slice(0, 60)
   }, [times, busca])
 
-  if (!aberto) return null
-
   const pular = () => {
     marcarEscolhaTime()
     onFechar()
@@ -60,26 +59,10 @@ export function EscolherTime({ aberto, onFechar, onEscolher, titulo = 'Escolha s
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={titulo}
-      onClick={(e) => { if (e.target === e.currentTarget) pular() }}
-    >
-      <div className="flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-3xl bg-white dark:bg-midnight-850 sm:rounded-3xl">
-        <div className="flex items-center justify-between border-b border-line px-5 pb-3 pt-5 dark:border-white/10">
-          <h2 className="text-base font-bold text-ink dark:text-white">{titulo}</h2>
-          <button
-            onClick={pular}
-            aria-label="Fechar sem escolher"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-slate-100 dark:hover:bg-white/5"
-          >
-            Pular
-          </button>
-        </div>
-
-        <div className="border-b border-line px-5 py-3 dark:border-white/10">
+    <BottomSheet aberto={aberto} onFechar={pular} titulo={titulo}>
+      <div className="pt-1">
+        {/* Busca fixa no topo enquanto a lista rola */}
+        <div className="sticky top-0 z-10 -mx-5 bg-white/95 px-5 pb-2 pt-1 backdrop-blur dark:bg-midnight-900/95">
           <label htmlFor="busca-time" className="sr-only">Buscar time</label>
           <input
             id="busca-time"
@@ -90,9 +73,16 @@ export function EscolherTime({ aberto, onFechar, onEscolher, titulo = 'Escolha s
             autoFocus
             className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-paper px-4 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
           />
+          <button
+            type="button"
+            onClick={pular}
+            className="mt-1 min-h-[36px] w-full rounded-lg text-sm font-medium text-muted transition-colors hover:bg-slate-100 hover:text-ink dark:hover:bg-white/5 dark:hover:text-white"
+          >
+            Agora não — continuar sem time
+          </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-3 py-2" role="listbox" aria-label="Times disponíveis">
+        <div className="-mx-5" role="listbox" aria-label="Times disponíveis">
           {loading ? (
             <div className="space-y-2 p-2">
               {Array.from({ length: 8 }).map((_, i) => (
@@ -133,6 +123,6 @@ export function EscolherTime({ aberto, onFechar, onEscolher, titulo = 'Escolha s
           )}
         </div>
       </div>
-    </div>
+    </BottomSheet>
   )
 }

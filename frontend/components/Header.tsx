@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTheme } from '@/components/ThemeProvider'
 import { soundManager } from '@/lib/sound'
+import { BottomSheet } from '@/components/ui/BottomSheet'
 
 export default function Header() {
   const router = useRouter()
@@ -142,28 +143,30 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Barra de Busca Expansível */}
-        {searchOpen && (
-          <form onSubmit={handleSearchSubmit} className="py-3 border-t border-line dark:border-white/10">
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar times, jogadores ou campeonatos..."
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                autoFocus
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 bg-primary-500 text-midnight-950 text-sm font-semibold rounded-lg hover:bg-primary-400 transition-colors"
-              >
-                Buscar
-              </button>
-            </div>
-          </form>
-        )}
       </div>
+
+      {/* Busca em bottom sheet — surge de baixo em qualquer tela */}
+      <BottomSheet aberto={searchOpen} onFechar={() => setSearchOpen(false)} titulo="Buscar">
+        <form onSubmit={handleSearchSubmit} className="pt-2">
+          <div className="flex gap-2">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar times, jogadores ou campeonatos..."
+              aria-label="Buscar times, jogadores ou campeonatos"
+              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-4 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
+              autoFocus
+            />
+            <button
+              type="submit"
+              className="min-h-[44px] shrink-0 rounded-lg bg-primary-500 px-4 text-sm font-semibold text-midnight-950 transition-colors hover:bg-primary-400"
+            >
+              Buscar
+            </button>
+          </div>
+        </form>
+      </BottomSheet>
     </header>
   )
 }

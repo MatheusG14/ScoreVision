@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { getLiveMatches } from '@/lib/api'
 import { usePolling } from '@/lib/usePolling'
 import { categoriaStatus } from '@/lib/status'
+import { BottomSheet } from '@/components/ui/BottomSheet'
 
 const ITENS = [
   {
@@ -290,30 +291,24 @@ export function BottomNav() {
         </div>
       </nav>
 
-      {/* Bottom sheet "Mais" */}
-      {maisAberto && (
-        <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Mais opções">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMaisAberto(false)} />
-          <div className="absolute bottom-0 left-1/2 w-full max-w-md -translate-x-1/2 rounded-t-[28px] border-t border-line bg-white/95 p-4 pb-8 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-midnight-900/95" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-300 dark:bg-white/20" />
-            <div className="grid grid-cols-2 gap-3">
-              {MAIS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMaisAberto(false)}
-                  className="flex items-center gap-3 rounded-xl border border-line bg-white p-4 transition-colors hover:border-primary-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary-400/40 dark:hover:bg-white/[0.06]"
-                >
-                  <svg className="h-6 w-6 text-brand-deep dark:text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d={item.icon} />
-                  </svg>
-                  <span className="text-sm font-medium text-ink dark:text-slate-100">{item.label}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
+      {/* Bottom sheet "Mais" — componente único do app */}
+      <BottomSheet aberto={maisAberto} onFechar={() => setMaisAberto(false)} titulo="Mais">
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          {MAIS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMaisAberto(false)}
+              className="flex min-h-[56px] items-center gap-3 rounded-xl border border-line bg-white p-4 transition-colors hover:border-primary-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary-400/40 dark:hover:bg-white/[0.06]"
+            >
+              <svg className="h-6 w-6 text-brand-deep dark:text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d={item.icon} />
+              </svg>
+              <span className="text-sm font-medium text-ink dark:text-slate-100">{item.label}</span>
+            </Link>
+          ))}
         </div>
-      )}
+      </BottomSheet>
     </>
   )
 }
