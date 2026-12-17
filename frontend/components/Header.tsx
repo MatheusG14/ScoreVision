@@ -46,16 +46,25 @@ export default function Header() {
             aria-label="ScoreVision - início"
             className="flex items-center rounded-xl transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-midnight-900"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/scorevision-icone-app.svg"
-              alt=""
-              aria-hidden="true"
+            <svg
+              viewBox="0 0 256 256"
               width={44}
               height={44}
-              className="h-11 w-11 rounded-xl"
+              className="h-11 w-11 text-brand-deep dark:text-white"
+              role="img"
+              aria-label="ScoreVision"
               draggable={false}
-            />
+            >
+              <g transform="translate(25 25) scale(.8)">
+                <g fill="none" stroke="currentColor" strokeWidth={18} strokeLinecap="round">
+                  <path d="M168.5 56.2 A96 96 0 1 0 214 101" />
+                  <path d="M38 222 C60 152 112 96 184 66" />
+                </g>
+                <circle cx="196" cy="60" r="27" fill="none" stroke="currentColor" strokeWidth={12} />
+                <circle cx="196" cy="60" r="11" fill="#FF6B1A" />
+                <circle cx="92" cy="129" r="18" fill="currentColor" />
+              </g>
+            </svg>
           </Link>
 
           {/* Botões de Ação */}
