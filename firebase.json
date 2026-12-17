@@ -10,44 +10,105 @@
     {
       "source": "functions",
       "codebase": "default",
-      "ignore": ["node_modules", ".git", "*.log"]
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log"
+      ]
     }
   ],
   "hosting": {
     "public": "frontend/out",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "rewrites": [
-      { "source": "/jogo/**", "destination": "/jogo/1.html" },
-      { "source": "/match/**", "destination": "/match/1.html" },
-      { "source": "/team/**", "destination": "/team/1.html" },
-      { "source": "/time/**", "destination": "/time/1.html" },
-      { "source": "/league/**", "destination": "/league/1.html" },
-      { "source": "/liga/**", "destination": "/liga/1.html" },
-      { "source": "/player/**", "destination": "/player/1.html" },
-      { "source": "/classificacoes/**", "destination": "/classificacoes/1.html" },
-      { "source": "**", "destination": "/index.html" }
+      {
+        "source": "/jogo/**",
+        "destination": "/jogo/1.html"
+      },
+      {
+        "source": "/match/**",
+        "destination": "/match/1.html"
+      },
+      {
+        "source": "/team/**",
+        "destination": "/team/1.html"
+      },
+      {
+        "source": "/time/**",
+        "destination": "/time/1.html"
+      },
+      {
+        "source": "/league/**",
+        "destination": "/league/1.html"
+      },
+      {
+        "source": "/liga/**",
+        "destination": "/liga/1.html"
+      },
+      {
+        "source": "/player/**",
+        "destination": "/player/1.html"
+      },
+      {
+        "source": "/classificacoes/**",
+        "destination": "/classificacoes/1.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
     ],
     "headers": [
       {
         "source": "/_next/static/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
       },
       {
         "source": "/escudos/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
       },
       {
         "source": "/clubes/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
       }
     ]
   },
   "emulators": {
-    "auth": { "port": 9099 },
-    "functions": { "port": 5001 },
-    "firestore": { "port": 8080 },
-    "storage": { "port": 9199 },
-    "ui": { "enabled": true, "port": 4000 },
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "storage": {
+      "port": 9199
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
     "singleProjectMode": true
   }
 }
