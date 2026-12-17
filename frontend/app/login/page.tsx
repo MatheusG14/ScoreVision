@@ -62,13 +62,13 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    'w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500'
+    'w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500'
 
   if (!firebaseConfigurado) {
     return (
       <main className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
         <h1 className="text-xl font-bold">Login indisponível</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-sm text-muted dark:text-slate-400">
           O Firebase ainda não está configurado. Preencha as variáveis{' '}
           <code>NEXT_PUBLIC_FIREBASE_*</code> no <code>.env.local</code> (veja <code>.env.example</code>).
         </p>
@@ -97,7 +97,7 @@ export default function LoginPage() {
             <h1 className="mt-8 text-2xl font-bold tracking-tight text-[#0B2A4A] dark:text-white">
               {modo === 'entrar' ? 'Bem-vindo de volta' : modo === 'cadastrar' ? 'Criar sua conta' : 'Recuperar senha'}
             </h1>
-            <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-sm text-muted dark:text-slate-400">
               {modo === 'recuperar'
                 ? 'Informe seu e-mail para receber o link de redefinição.'
                 : 'Sincronize favoritos e análises entre seus dispositivos.'}
@@ -123,9 +123,9 @@ export default function LoginPage() {
             <form onSubmit={submit} className="mt-6 space-y-4">
               {modo === 'cadastrar' && (
                 <div>
-                  <label htmlFor="nome" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Nome completo</label>
+                  <label htmlFor="nome" className="mb-1.5 block text-sm font-medium text-ink/75 dark:text-slate-300">Nome completo</label>
                   <div className="relative">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                     </svg>
                     <input id="nome" value={nome} onChange={(e) => setNome(e.target.value)}
@@ -135,9 +135,9 @@ export default function LoginPage() {
               )}
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">E-mail</label>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink/75 dark:text-slate-300">E-mail</label>
                 <div className="relative">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                   </svg>
                   <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
@@ -147,9 +147,9 @@ export default function LoginPage() {
 
               {modo !== 'recuperar' && (
                 <div>
-                  <label htmlFor="senha" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">Senha</label>
+                  <label htmlFor="senha" className="mb-1.5 block text-sm font-medium text-ink/75 dark:text-slate-300">Senha</label>
                   <div className="relative">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                     </svg>
                     <input id="senha" type={mostrarSenha ? 'text' : 'password'} required minLength={6}
@@ -161,7 +161,7 @@ export default function LoginPage() {
                       type="button"
                       onClick={() => setMostrarSenha((v) => !v)}
                       aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
-                      className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/5 dark:hover:text-slate-200"
+                      className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/5 dark:hover:text-slate-200"
                     >
                       {mostrarSenha ? (
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-[18px] w-[18px]" aria-hidden="true">
@@ -192,22 +192,22 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+            <div className="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-slate-500">
               <span className="h-px flex-1 bg-slate-200 dark:bg-white/10" />ou<span className="h-px flex-1 bg-slate-200 dark:bg-white/10" />
             </div>
 
             <button onClick={() => executar(async () => { await entrarComGoogle(); Eventos.login('google') })} disabled={loading}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/40 disabled:opacity-60 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]">
+              className="flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-ink/75 transition-colors hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/40 disabled:opacity-60 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]">
               <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 010-4.2V7.06H2.18a11 11 0 000 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
               Continuar com Google
             </button>
 
             <button onClick={() => executar(async () => { await entrarComoVisitante(); Eventos.login('anonimo') })} disabled={loading}
-              className="mt-2 min-h-[44px] w-full rounded-xl border border-dashed border-slate-300 px-4 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/40 disabled:opacity-60 dark:border-white/15 dark:text-slate-400 dark:hover:bg-white/[0.04]">
+              className="mt-2 min-h-[44px] w-full rounded-xl border border-dashed border-slate-300 px-4 text-xs font-medium text-muted transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/40 disabled:opacity-60 dark:border-white/15 dark:text-slate-400 dark:hover:bg-white/[0.04]">
               Continuar como visitante
             </button>
 
-            <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-5 text-sm dark:border-white/10">
+            <div className="mt-6 flex items-center justify-between border-t border-line pt-5 text-sm dark:border-white/10">
               {modo === 'entrar' ? (
                 <>
                   <button onClick={() => trocarModo('recuperar')} className="font-medium text-[#0284C7] hover:underline focus:outline-none focus:ring-2 focus:ring-[#0284C7]/40 rounded">Esqueci a senha</button>
@@ -275,7 +275,7 @@ export default function LoginPage() {
             </ul>
           </div>
 
-          <p className="relative text-xs text-slate-400">
+          <p className="relative text-xs text-slate-500">
             ScoreVision — a visão completa do futebol.
           </p>
         </aside>

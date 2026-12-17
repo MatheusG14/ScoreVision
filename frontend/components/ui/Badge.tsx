@@ -34,11 +34,11 @@ const STATUS_CONFIG: Record<StatusTipo, { label: string; classes: string; pulsan
   },
   FINALIZADO: {
     label: 'FINALIZADO',
-    classes: 'bg-gray-100 text-gray-600 dark:bg-midnight-800 dark:text-slate-400',
+    classes: 'bg-gray-100 text-muted dark:bg-midnight-800 dark:text-slate-400',
   },
   AGENDADO: {
     label: 'AGENDADO',
-    classes: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400',
+    classes: 'bg-blue-50 text-brand-deep dark:bg-blue-950/40 dark:text-blue-400',
   },
   ADIADO: {
     label: 'ADIADO',
@@ -54,7 +54,7 @@ const STATUS_CONFIG: Record<StatusTipo, { label: string; classes: string; pulsan
   },
   OUTRO: {
     label: 'OUTRO',
-    classes: 'bg-gray-100 text-gray-600 dark:bg-midnight-800 dark:text-slate-400',
+    classes: 'bg-gray-100 text-muted dark:bg-midnight-800 dark:text-slate-400',
   },
 }
 

@@ -59,7 +59,7 @@ export function Onboarding() {
       <div className="w-full max-w-md rounded-t-3xl bg-white p-6 pb-8 dark:bg-midnight-850 sm:rounded-3xl" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
         <button
           onClick={fechar}
-          className="absolute right-4 top-4 rounded-lg p-2 text-sm font-medium text-gray-500 hover:bg-gray-100 dark:hover:bg-midnight-800"
+          className="absolute right-4 top-4 rounded-lg p-2 text-sm font-medium text-muted hover:bg-gray-100 dark:hover:bg-midnight-800"
           aria-label="Pular introdução"
         >
           Pular
@@ -67,7 +67,7 @@ export function Onboarding() {
         <div className="flex flex-col items-center text-center">
           {atual.icone}
           <h2 className="mt-4 text-xl font-bold">{atual.titulo}</h2>
-          <p className="mt-2 text-sm text-gray-600 dark:text-slate-400">{atual.texto}</p>
+          <p className="mt-2 text-sm text-muted dark:text-slate-400">{atual.texto}</p>
           <div className="mt-4 flex gap-1.5" aria-hidden="true">
             {PASSOS.map((_, i) => (
               <span key={i} className={`h-1.5 rounded-full transition-all ${i === passo ? 'w-6 bg-primary-500' : 'w-1.5 bg-gray-300 dark:bg-midnight-700'}`} />
@@ -75,7 +75,7 @@ export function Onboarding() {
           </div>
           <div className="mt-6 flex w-full gap-3">
             {passo > 0 && (
-              <button onClick={() => setPasso(passo - 1)} className="flex-1 rounded-xl border border-gray-300 py-3 text-sm font-semibold dark:border-white/10">
+              <button onClick={() => setPasso(passo - 1)} className="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-semibold dark:border-white/10">
                 Voltar
               </button>
             )}
@@ -87,7 +87,7 @@ export function Onboarding() {
             </button>
           </div>
           {passo === 1 && (
-            <Link href="/ia" onClick={fechar} className="mt-3 text-xs font-medium text-primary-600 hover:underline">
+            <Link href="/ia" onClick={fechar} className="mt-3 text-xs font-medium text-brand-deep hover:underline">
               Conhecer a IA agora →
             </Link>
           )}

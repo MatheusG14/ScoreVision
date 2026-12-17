@@ -41,23 +41,23 @@ export default function FavoritesPage() {
   const filtered = favorites.filter((f) => (activeTab === 'all' ? true : f.type === activeTab))
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto px-4 py-6">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Meus Favoritos</h1>
-          <p className="text-sm text-gray-500">Acompanhe seus times, atletas e competições prediletas.</p>
+          <h1 className="text-2xl font-bold text-ink dark:text-white">Meus Favoritos</h1>
+          <p className="text-sm text-muted">Acompanhe seus times, atletas e competições prediletas.</p>
         </div>
 
         {/* Abas de filtro */}
-        <div className="mb-6 flex space-x-2 border-b border-gray-200 dark:border-white/10">
+        <div className="mb-6 flex space-x-2 border-b border-line dark:border-white/10">
           {(['all', 'team', 'player', 'league'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 whitespace-nowrap capitalize ${
                 activeTab === tab
-                  ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'
+                  ? 'border-primary-600 text-brand-deep'
+                  : 'border-transparent text-muted hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               {tab === 'all' && 'Todos'}
@@ -76,7 +76,7 @@ export default function FavoritesPage() {
           <div className="rounded-lg border bg-white p-12 text-center dark:border-white/10 dark:bg-midnight-850">
             <span className="text-4xl block mb-2">⭐</span>
             <h3 className="text-lg font-semibold mb-1">Nenhum favorito encontrado</h3>
-            <p className="text-sm text-gray-500 mb-4">Adicione clubes, atletas ou ligas para receber alertas e acompanhar resultados.</p>
+            <p className="text-sm text-muted mb-4">Adicione clubes, atletas ou ligas para receber alertas e acompanhar resultados.</p>
             <Link
               href="/search"
               className="inline-block px-4 py-2 bg-primary-600 text-white rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors"
@@ -106,16 +106,16 @@ export default function FavoritesPage() {
                         alt={item.name}
                         width={40}
                         height={40}
-                        className="h-10 w-10 object-contain rounded-full bg-gray-50 dark:bg-midnight-800"
+                        className="h-10 w-10 object-contain rounded-full bg-paper dark:bg-midnight-800"
                       />
                     ) : (
-                      <div className="h-10 w-10 rounded-full bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center font-bold text-primary-600 text-sm">
+                      <div className="h-10 w-10 rounded-full bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center font-bold text-brand-deep text-sm">
                         {item.name.slice(0, 2).toUpperCase()}
                       </div>
                     )}
                     <div>
                       <h4 className="font-semibold text-sm line-clamp-1">{item.name}</h4>
-                      {item.extra && <p className="text-xs text-gray-500">{item.extra}</p>}
+                      {item.extra && <p className="text-xs text-muted">{item.extra}</p>}
                     </div>
                   </Link>
 

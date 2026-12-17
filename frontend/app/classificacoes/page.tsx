@@ -12,9 +12,9 @@ function Conteudo() {
 
 export default function ClassificacoesPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto max-w-5xl px-4 py-4">
-        <h1 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">Classificações</h1>
+        <h1 className="mb-4 text-xl font-bold text-ink dark:text-white">Classificações</h1>
         <Suspense fallback={null}>
           <Conteudo />
         </Suspense>

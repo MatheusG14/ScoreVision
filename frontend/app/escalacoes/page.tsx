@@ -58,21 +58,21 @@ export default function EscalacoesPage() {
   const exibidos = somenteComEscalacao ? jogos : jogos
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto max-w-5xl px-4 py-4">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Escalações</h1>
-            <p className="text-xs text-gray-500 dark:text-slate-400">
+            <h1 className="text-xl font-bold text-ink dark:text-white">Escalações</h1>
+            <p className="text-xs text-muted dark:text-slate-400">
               Jogos de hoje com escalação divulgada
             </p>
           </div>
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-muted dark:text-slate-400">
             <input
               type="checkbox"
               checked={somenteComEscalacao}
               onChange={(e) => setSomenteComEscalacao(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300"
+              className="h-4 w-4 rounded border-slate-300"
             />
             Somente com escalação
           </label>
@@ -102,7 +102,7 @@ export default function EscalacoesPage() {
                   <div className="mb-4 flex items-center justify-between">
                     <Link href={`/jogo/${match.id}`} className="flex items-center gap-2 text-sm font-semibold hover:text-primary-600">
                       <span>{match.home_team_name}</span>
-                      <span className="text-gray-400">
+                      <span className="text-slate-500">
                         {match.home_score} - {match.away_score}
                       </span>
                       <span>{match.away_team_name}</span>
@@ -125,7 +125,7 @@ export default function EscalacoesPage() {
                               <Escudo nome={lineup.team_name} tamanho={24} className="h-6 w-6" />
                               {lineup.team_name}
                             </span>
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-muted">
                               {lineup.formation || 'Formação N/D'}
                               {lineup.coach_name && ` · ${lineup.coach_name}`}
                             </span>
@@ -139,7 +139,7 @@ export default function EscalacoesPage() {
                           </div>
                           {reservas.length > 0 && (
                             <details className="text-xs">
-                              <summary className="cursor-pointer text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                              <summary className="cursor-pointer text-muted hover:text-gray-700 dark:hover:text-gray-300">
                                 Reservas ({reservas.length})
                               </summary>
                               <div className="mt-2 flex flex-wrap gap-1.5">

@@ -36,7 +36,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/[0.06] bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:border-white/10 dark:bg-midnight-900/85 dark:supports-[backdrop-filter]:bg-midnight-900/70">
+    <header className="sticky top-0 z-50 w-full border-b border-line bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:border-white/10 dark:bg-midnight-900/85 dark:supports-[backdrop-filter]:bg-midnight-900/70">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
@@ -53,7 +53,7 @@ export default function Header() {
           <div className="flex items-center space-x-2 ml-auto">
             <Link
               href="/login"
-              className="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-primary-600 hover:bg-primary-50 dark:text-primary-300 dark:hover:bg-white/5 transition-colors"
+              className="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-brand-deep hover:bg-primary-50 dark:text-primary-300 dark:hover:bg-white/5 transition-colors"
             >
               Entrar
             </Link>
@@ -63,7 +63,7 @@ export default function Header() {
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 soundEnabled
                   ? 'border-emerald-500/40 text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 dark:text-emerald-400'
-                  : 'border-gray-300 text-gray-500 hover:bg-gray-100 dark:border-white/10 dark:text-slate-400 dark:hover:bg-white/5'
+                  : 'border-slate-300 text-muted hover:bg-gray-100 dark:border-white/10 dark:text-slate-400 dark:hover:bg-white/5'
               }`}
               title={soundEnabled ? 'Sons ativados' : 'Ativar sons (política de autoplay)'}
             >
@@ -77,7 +77,7 @@ export default function Header() {
             {/* Botão de Busca */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
+              className="p-2 rounded-lg text-muted hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
               aria-label="Buscar"
             >
               <svg
@@ -98,7 +98,7 @@ export default function Header() {
             {/* Botão de Tema */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
+              className="p-2 rounded-lg text-muted hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
               aria-label="Alternar tema"
             >
               {theme === 'light' ? (
@@ -136,14 +136,14 @@ export default function Header() {
 
         {/* Barra de Busca Expansível */}
         {searchOpen && (
-          <form onSubmit={handleSearchSubmit} className="py-3 border-t border-black/[0.06] dark:border-white/10">
+          <form onSubmit={handleSearchSubmit} className="py-3 border-t border-line dark:border-white/10">
             <div className="flex gap-2">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar times, jogadores ou campeonatos..."
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
                 autoFocus
               />
               <button

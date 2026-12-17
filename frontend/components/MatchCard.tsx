@@ -35,7 +35,7 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
 
   return (
     <Link href={`/jogo/${match.id}`} className="block h-full">
-      <div className="group flex h-full flex-col rounded-card border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg hover:shadow-sky-500/10 dark:border-white/[0.07] dark:bg-midnight-850 dark:hover:border-primary-400/30 dark:hover:bg-midnight-800">
+      <div className="group flex h-full flex-col rounded-card border border-line bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg hover:shadow-sky-500/10 dark:border-white/[0.07] dark:bg-midnight-850 dark:hover:border-primary-400/30 dark:hover:bg-midnight-800">
         {/* Cabeçalho do Campeonato */}
         {showLeague && match.league_name && (
           <div className="mb-3 flex items-center space-x-2">
@@ -48,7 +48,7 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
                 className="rounded"
               />
             )}
-            <span className="truncate text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            <span className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted dark:text-slate-400">
               {match.league_name}
             </span>
           </div>
@@ -67,7 +67,7 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
             {isLive && match.minute && <span className="font-semibold normal-case">{formatMinute(match.minute)}</span>}
           </span>
           {match.stadium && (
-            <span className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+            <span className="truncate text-[11px] text-slate-500 dark:text-slate-500">
               {match.stadium}
             </span>
           )}
@@ -83,7 +83,7 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
               tamanho={44}
               className="h-11 w-11 rounded-full bg-slate-100 dark:bg-white/[0.06]"
             />
-            <span className="w-full truncate text-center text-sm font-medium text-slate-800 dark:text-slate-100">
+            <span className="w-full truncate text-center text-sm font-medium text-ink dark:text-slate-100">
               {match.home_team_name}
             </span>
           </div>
@@ -94,7 +94,7 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
               <div
                 className={cn(
                   'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-2xl font-bold tabular-nums tracking-tight transition-colors',
-                  isLive ? 'text-signal' : 'text-slate-900 dark:text-white',
+                  isLive ? 'text-signal' : 'text-ink dark:text-white',
                   scoreChanged && 'score-flash bg-emerald-100 dark:bg-emerald-500/15'
                 )}
               >
@@ -103,12 +103,12 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
                 <span>{match.away_score}</span>
               </div>
             ) : (
-              <div className="text-base font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+              <div className="text-base font-semibold tabular-nums text-muted dark:text-slate-400">
                 {formatTime(match.scheduled_date)}
               </div>
             )}
             {hasXG ? (
-              <div className="text-[11px] font-medium tabular-nums text-slate-400 dark:text-slate-500">
+              <div className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-500">
                 xG {xgHomeNum.toFixed(2)} – {xgAwayNum.toFixed(2)}
               </div>
             ) : null}
@@ -122,7 +122,7 @@ export default function MatchCard({ match, showLeague = true }: MatchCardProps) 
               tamanho={44}
               className="h-11 w-11 rounded-full bg-slate-100 dark:bg-white/[0.06]"
             />
-            <span className="w-full truncate text-center text-sm font-medium text-slate-800 dark:text-slate-100">
+            <span className="w-full truncate text-center text-sm font-medium text-ink dark:text-slate-100">
               {match.away_team_name}
             </span>
           </div>

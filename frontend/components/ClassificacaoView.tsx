@@ -61,7 +61,7 @@ export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
                 'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
                 temporadaSel === t
                   ? 'bg-primary-600 text-white'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 dark:bg-midnight-850 dark:text-slate-400 dark:hover:bg-midnight-800'
+                  : 'bg-white text-muted hover:bg-gray-100 dark:bg-midnight-850 dark:text-slate-400 dark:hover:bg-midnight-800'
               )}
             >
               {t}
@@ -71,7 +71,7 @@ export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
         {ligaId && (
           <Link
             href={`/liga/${ligaId}`}
-            className="text-xs font-medium text-primary-600 hover:underline dark:text-primary-400"
+            className="text-xs font-medium text-brand-deep hover:underline dark:text-primary-400"
           >
             Ver página da liga →
           </Link>

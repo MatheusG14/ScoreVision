@@ -44,7 +44,7 @@ export function MatchCardSkeleton() {
 /** Skeleton de linha de classificação */
 export function TableRowSkeleton({ cols = 10 }: { cols?: number }) {
   return (
-    <tr className="border-b border-gray-100 dark:border-white/10">
+    <tr className="border-b border-line dark:border-white/10">
       {Array.from({ length: cols }).map((_, i) => (
         <td key={i} className="px-3 py-2.5">
           <Skeleton className="mx-auto h-4 w-8" />

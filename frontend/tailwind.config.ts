@@ -9,6 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Identidade ScoreVision — tema claro
+        paper: '#F8FAFC',   // fundo da página
+        ink: '#0B2A4A',     // texto e títulos (azul-marinho)
+        muted: '#475569',   // texto secundário
+        line: '#E2E8F0',    // bordas
+        brand: {
+          DEFAULT: '#0284C7', // ações, abas, item ativo
+          deep: '#0369A1',    // links e textos azuis pequenos
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
@@ -21,14 +30,14 @@ const config: Config = {
           800: '#075985',
           900: '#0c4a6e',
         },
-        // Paleta noturna ScoreVision (tema escuro)
+        // Paleta noturna ScoreVision (tema escuro) — base azul-marinho
         midnight: {
-          950: '#060B16', // fundo da página
-          900: '#0A1322', // header / navegação
-          850: '#0E1626', // superfície de cards
-          800: '#16233B', // superfície elevada / hover
-          700: '#1F2C49', // bordas e divisores
-          600: '#2A3D63',
+          950: '#0B2A4A', // fundo da página
+          900: '#103257', // header / navegação
+          850: '#15406B', // superfície de cards
+          800: '#1B4D80', // superfície elevada / hover
+          700: '#25639E', // bordas e divisores
+          600: '#2F7AB8',
         },
         // Destaque "ao vivo" — usar com parcimônia
         signal: {

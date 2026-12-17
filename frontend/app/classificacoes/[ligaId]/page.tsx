@@ -6,9 +6,9 @@ export default function ClassificacaoLigaPage({ params }: { params: { ligaId: st
   const id = parseInt(params.ligaId)
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto max-w-5xl px-4 py-4">
-        <h1 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">Classificação</h1>
+        <h1 className="mb-4 text-xl font-bold text-ink dark:text-white">Classificação</h1>
         <ClassificacaoView ligaId={isNaN(id) ? undefined : id} />
       </main>
     </div>

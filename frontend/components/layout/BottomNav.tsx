@@ -110,9 +110,9 @@ export function BottomNav() {
     cn(
       'relative flex flex-col items-center justify-center gap-0.5 rounded-full transition-all duration-200',
       central
-        ? 'h-14 w-14 -mt-7 bg-gradient-to-br from-sky-400 to-primary-600 text-midnight-950 shadow-lg shadow-sky-500/30 ring-4 ring-white/90 dark:ring-midnight-900'
+        ? 'h-14 w-14 -mt-7 bg-ink text-white shadow-lg shadow-ink/30 ring-4 ring-white/90 dark:ring-midnight-900'
         : 'min-h-[44px] min-w-[44px] flex-1 px-1 py-1.5',
-      ativa && !central && 'bg-primary-500/10 text-primary-600 dark:bg-primary-400/10 dark:text-primary-300'
+      ativa && !central && 'bg-primary-500/10 text-brand-deep dark:bg-primary-400/10 dark:text-primary-300'
     )
 
   return (
@@ -135,7 +135,7 @@ export function BottomNav() {
                 onClick={() => tocar(item.href, ativa)}
                 aria-label={item.label}
                 aria-current={ativa ? 'page' : undefined}
-                className={cn(itemClass(ativa), 'text-slate-500 dark:text-slate-400')}
+                className={cn(itemClass(ativa), 'text-muted dark:text-slate-400')}
               >
                 {item.icone(ativa)}
                 <span className={cn('text-[10px] font-semibold', ativa && 'font-bold')}>{item.label}</span>
@@ -159,6 +159,8 @@ export function BottomNav() {
           >
             {ITENS[2].icone(false)}
             <span className="text-[10px] font-bold">IA</span>
+            {/* Detalhe laranja da marca */}
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-signal ring-2 ring-white dark:ring-midnight-900" aria-hidden="true" />
           </Link>
 
           {ITENS.slice(3).map((item) => {
@@ -169,7 +171,7 @@ export function BottomNav() {
                 onClick={() => tocar(item.href, ativa)}
                 aria-label={item.label}
                 aria-current={ativa ? 'page' : undefined}
-                className={cn(itemClass(ativa), 'text-slate-500 dark:text-slate-400')}
+                className={cn(itemClass(ativa), 'text-muted dark:text-slate-400')}
               >
                 {item.icone(ativa)}
                 <span className={cn('text-[10px] font-semibold', ativa && 'font-bold')}>{item.label}</span>
@@ -182,7 +184,7 @@ export function BottomNav() {
             onClick={() => { setMaisAberto(true); navigator.vibrate && navigator.vibrate(10) }}
             aria-label="Mais opções"
             aria-expanded={maisAberto}
-            className={cn(itemClass(maisAberto), 'text-slate-500 dark:text-slate-400')}
+            className={cn(itemClass(maisAberto), 'text-muted dark:text-slate-400')}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-6 w-6">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -196,7 +198,7 @@ export function BottomNav() {
       {maisAberto && (
         <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Mais opções">
           <div className="absolute inset-0 bg-black/40" onClick={() => setMaisAberto(false)} />
-          <div className="absolute bottom-0 left-1/2 w-full max-w-md -translate-x-1/2 rounded-t-[28px] border-t border-black/[0.06] bg-white/95 p-4 pb-8 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-midnight-900/95" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
+          <div className="absolute bottom-0 left-1/2 w-full max-w-md -translate-x-1/2 rounded-t-[28px] border-t border-line bg-white/95 p-4 pb-8 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-midnight-900/95" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
             <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-300 dark:bg-white/20" />
             <div className="grid grid-cols-2 gap-3">
               {MAIS.map((item) => (
@@ -204,12 +206,12 @@ export function BottomNav() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMaisAberto(false)}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-primary-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary-400/40 dark:hover:bg-white/[0.06]"
+                  className="flex items-center gap-3 rounded-xl border border-line bg-white p-4 transition-colors hover:border-primary-300 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary-400/40 dark:hover:bg-white/[0.06]"
                 >
-                  <svg className="h-6 w-6 text-primary-600 dark:text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="h-6 w-6 text-brand-deep dark:text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d={item.icon} />
                   </svg>
-                  <span className="text-sm font-medium text-slate-800 dark:text-slate-100">{item.label}</span>
+                  <span className="text-sm font-medium text-ink dark:text-slate-100">{item.label}</span>
                 </Link>
               ))}
             </div>

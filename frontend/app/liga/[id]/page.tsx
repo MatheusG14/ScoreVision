@@ -126,7 +126,7 @@ export default function LigaPage() {
   const fav = isLigaFavorita(ligaId)
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       {/* Cabeçalho da liga */}
       <div className="border-b bg-white dark:border-white/10 dark:bg-midnight-850">
         <div className="container mx-auto flex max-w-5xl items-center gap-4 px-4 py-5">
@@ -136,17 +136,17 @@ export default function LigaPage() {
             <Escudo nome={league.name_pt || league.name} tamanho={56} className="h-14 w-14" />
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-xl font-bold text-gray-900 dark:text-white">
+            <h1 className="truncate text-xl font-bold text-ink dark:text-white">
               {league.name_pt || league.name}
             </h1>
-            <p className="text-sm text-gray-500 dark:text-slate-400">
+            <p className="text-sm text-muted dark:text-slate-400">
               {league.country || 'Internacional'}{league.season ? ` · Temporada ${league.season}` : ''}
             </p>
           </div>
           <button
             onClick={() => alternarLiga(ligaId)}
             aria-label={fav ? 'Remover dos favoritos' : 'Favoritar liga'}
-            className={fav ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400 dark:text-slate-400'}
+            className={fav ? 'text-amber-500' : 'text-slate-400 hover:text-amber-400 dark:text-slate-400'}
           >
             <svg className="h-7 w-7" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
@@ -175,7 +175,7 @@ export default function LigaPage() {
             ) : (
               jogosPorRodada.map(([rodada, jogos]) => (
                 <section key={rodada}>
-                  <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-muted dark:text-slate-400">
                     {rodada}
                   </h2>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -202,10 +202,10 @@ export default function LigaPage() {
               <div className="space-y-2">
                 {scorers.map((s) => (
                   <div key={s.id} className="flex items-center gap-3 text-sm">
-                    <span className="w-6 text-center font-bold text-gray-400">{s.goals}</span>
+                    <span className="w-6 text-center font-bold text-slate-500">{s.goals}</span>
                     <div>
                       <p className="font-medium">{s.player_name}</p>
-                      <p className="text-xs text-gray-500">{s.team_name}</p>
+                      <p className="text-xs text-muted">{s.team_name}</p>
                     </div>
                   </div>
                 ))}

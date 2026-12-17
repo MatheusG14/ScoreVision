@@ -64,16 +64,16 @@ export function getStatusLabel(status: string): string {
 
 export function getStatusColor(status: string): string {
   const colorMap: Record<string, string> = {
-    'NS': 'text-slate-500 dark:text-slate-400',
-    'PENDING': 'text-slate-500 dark:text-slate-400',
+    'NS': 'text-muted dark:text-slate-400',
+    'PENDING': 'text-muted dark:text-slate-400',
     'LIVE': 'text-signal',
     'HT': 'text-amber-500',
-    'FT': 'text-slate-400 dark:text-slate-500',
+    'FT': 'text-slate-500 dark:text-slate-500',
     'AWD': 'text-red-500',
     'CANCELLED': 'text-red-500',
     'SUSPENDED': 'text-red-500',
   }
-  return colorMap[status] || 'text-slate-500 dark:text-slate-400'
+  return colorMap[status] || 'text-muted dark:text-slate-400'
 }
 
 export function formatPossession(value: number): string {

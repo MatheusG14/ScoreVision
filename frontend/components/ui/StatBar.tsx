@@ -29,9 +29,9 @@ export function StatBar({ casa, fora, label, chave, className }: StatBarProps) {
     <div className={cn('space-y-1.5', className)} data-chave={chave}>
       {label && (
         <div className="flex items-center justify-between text-xs">
-          <span className="font-semibold text-gray-800 dark:text-gray-200">{casa}</span>
-          <span className="font-medium text-gray-500 dark:text-slate-400">{label}</span>
-          <span className="font-semibold text-gray-800 dark:text-gray-200">{fora}</span>
+          <span className="font-semibold text-ink dark:text-gray-200">{casa}</span>
+          <span className="font-medium text-muted dark:text-slate-400">{label}</span>
+          <span className="font-semibold text-ink dark:text-gray-200">{fora}</span>
         </div>
       )}
       <div className="flex h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-midnight-800">

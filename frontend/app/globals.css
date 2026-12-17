@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 15, 23, 42;
-  --background-start-rgb: 241, 245, 249;
+  --foreground-rgb: 11, 42, 74;   /* ink #0B2A4A */
+  --background-start-rgb: 248, 250, 252; /* paper #F8FAFC */
   --background-end-rgb: 255, 255, 255;
 }
 
 .dark {
-  --foreground-rgb: 241, 245, 249;
-  --background-start-rgb: 6, 11, 22;
-  --background-end-rgb: 10, 19, 34;
+  --foreground-rgb: 226, 232, 240;
+  --background-start-rgb: 11, 42, 74;  /* midnight #0B2A4A */
+  --background-end-rgb: 16, 50, 87;    /* midnight-900 #103257 */
 }
 
 body {
@@ -20,7 +20,7 @@ body {
 }
 
 .dark body {
-  background: #060B16;
+  background: #0B2A4A;
 }
 
 @layer utilities {
@@ -73,9 +73,12 @@ body {
 
 /* Foco visível acessível (WCAG AA) */
 :focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid #0284C7;
   outline-offset: 2px;
   border-radius: var(--sv-radius-sm);
+}
+.dark :focus-visible {
+  outline-color: #38bdf8;
 }
 
 /* Tokens semânticos por tema (alinhados às classes light/dark do ThemeProvider) */

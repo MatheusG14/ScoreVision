@@ -118,7 +118,12 @@ export async function fetchAndPersistStandings(
         const all = row?.all || {};
         const home = row?.home || {};
         const away = row?.away || {};
-        const form = typeof row?.form === 'string' ? row.form.replace(/\s+/g, '') : '';
+        // Normaliza o form da API (W/D/L) para o padrão interno pt-BR (V/E/D)
+        const form = typeof row?.form === 'string'
+          ? row.form.replace(/[^A-Za-z]/g, '').toUpperCase()
+              .split('').map((c: string) => (c === 'W' ? 'V' : c === 'L' ? 'D' : c === 'D' ? 'E' : c))
+              .join('')
+          : '';
 
         await upsertStanding({
           league_id: league.id,

@@ -28,20 +28,33 @@ export const ZONAS_PADRAO: ZonaConfig[] = [
   { de: 17, ate: 20, label: 'Rebaixamento', classes: 'bg-red-500' },
 ]
 
-const CORES_FORMA: Record<string, string> = {
-  V: 'bg-green-500',
-  E: 'bg-yellow-400',
-  D: 'bg-red-500',
-  W: 'bg-green-500',
+// Canonical pt-BR: V=vitória, E=empate, D=derrota.
+// Aceita legado da API (W/D/L) para dados antigos no banco.
+const CORES_FORMA: Record<string, { bg: string; texto: string; nome: string }> = {
+  V: { bg: 'bg-emerald-700', texto: 'text-white', nome: 'vitória' },
+  E: { bg: 'bg-amber-600', texto: 'text-white', nome: 'empate' },
+  D: { bg: 'bg-red-700', texto: 'text-white', nome: 'derrota' },
 }
 
-function bolaForma(letra: string, idx: number, tooltip?: string) {
+function normalizarForma(letra: string): string {
+  const l = letra.toUpperCase()
+  if (l === 'W') return 'V'
+  if (l === 'L') return 'D'
+  return l
+}
+
+function bolaForma(letra: string, idx: number) {
+  const n = normalizarForma(letra)
+  const cor = CORES_FORMA[n] ?? { bg: 'bg-gray-300', texto: 'text-white', nome: '' }
   return (
     <span
       key={idx}
-      title={tooltip}
-      className={cn('inline-block h-2.5 w-2.5 rounded-full', CORES_FORMA[letra] ?? 'bg-gray-300')}
-    />
+      title={cor.nome || undefined}
+      aria-label={cor.nome || 'sem resultado'}
+      className={cn('inline-flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold leading-none', cor.bg, cor.texto)}
+    >
+      {n === 'V' || n === 'E' || n === 'D' ? n : ''}
+    </span>
   )
 }
 
@@ -105,7 +118,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
     <th
       onClick={() => clicarColuna(col)}
       className={cn(
-        'cursor-pointer select-none px-2 py-2 text-xs font-semibold uppercase tracking-wide text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200',
+        'cursor-pointer select-none px-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200',
         align === 'center' ? 'text-center' : 'text-left'
       )}
     >
@@ -130,7 +143,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
   return (
     <div className="rounded-lg border bg-white dark:border-white/10 dark:bg-midnight-850">
       {/* Abas Casa/Fora */}
-      <div className="border-b border-gray-200 px-4 pt-3 dark:border-white/10">
+      <div className="border-b border-line px-4 pt-3 dark:border-white/10">
         <Tabs
           tabs={[
             { id: 'geral', label: 'Geral' },
@@ -145,7 +158,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-200 dark:border-white/10">
+            <tr className="border-b border-line dark:border-white/10">
               {th('posicao', '#', 'center')}
               {th('time', 'Clube', 'left')}
               {!compact && th('j', 'J')}
@@ -156,19 +169,19 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
               {!compact && th('gc', 'GC')}
               {th('sg', 'SG')}
               {th('pts', 'Pts')}
-              {!compact && <th className="px-2 py-2 text-center text-xs font-semibold uppercase text-gray-500">Últimos 5</th>}
+              {!compact && <th className="px-2 py-2 text-center text-xs font-semibold uppercase text-muted">Últimos 5</th>}
             </tr>
           </thead>
           <tbody>
             {ordenados.map((s) => {
               const zona = zonas.find((z) => s.position >= z.de && s.position <= z.ate)
               const favorito = timeFavoritoId === s.team_id
-              const forma = (s.form || '').toUpperCase().slice(-5).split('')
+              const forma = (s.form || '').toUpperCase().replace(/[^A-Z]/g, '').slice(-5).split('')
               return (
                 <tr
                   key={s.id}
                   className={cn(
-                    'border-b border-gray-100 transition-colors last:border-0 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800/50',
+                    'border-b border-line transition-colors last:border-0 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800/50',
                     favorito && 'bg-primary-50/60 dark:bg-primary-950/20'
                   )}
                 >
@@ -180,9 +193,9 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                           ? zona.label === 'Rebaixamento'
                             ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
                             : /Libertadores|Champions|Promo|Liguilla|Classifica|Oitavas|Liga Europa|Sul-Americana|Pré/i.test(zona.label)
-                              ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                              ? 'bg-blue-100 text-brand-deep dark:bg-blue-950/60 dark:text-blue-300'
                               : 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300'
-                          : 'text-gray-600 dark:text-slate-400'
+                          : 'text-muted dark:text-slate-400'
                       )}
                     >
                       {s.position}
@@ -191,18 +204,18 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                   <td className="px-2 py-2.5">
                     <span className="flex items-center gap-2">
                       <Escudo nome={s.team_name} sigla={s.team_code} logo={s.team_logo} tamanho={20} className="h-5 w-5" />
-                      <span className={cn('font-medium', favorito && 'text-primary-700 dark:text-primary-300')}>
+                      <span className={cn('font-medium', favorito && 'text-brand-deep dark:text-primary-300')}>
                         {s.team_name}
                         {favorito && <span className="ml-1 text-xs" title="Time favorito">★</span>}
                       </span>
                     </span>
                   </td>
-                  {!compact && <td className="px-2 py-2.5 text-center text-gray-600 dark:text-slate-400">{s._j}</td>}
+                  {!compact && <td className="px-2 py-2.5 text-center text-muted dark:text-slate-400">{s._j}</td>}
                   {!compact && <td className="px-2 py-2.5 text-center text-green-600 dark:text-green-400">{s._v}</td>}
                   {!compact && <td className="px-2 py-2.5 text-center text-yellow-600 dark:text-yellow-400">{s._e}</td>}
                   {!compact && <td className="px-2 py-2.5 text-center text-red-600 dark:text-red-400">{s._d}</td>}
                   <td className="px-2 py-2.5 text-center">{s._gp}</td>
-                  {!compact && <td className="px-2 py-2.5 text-center text-gray-600 dark:text-slate-400">{s._gc}</td>}
+                  {!compact && <td className="px-2 py-2.5 text-center text-muted dark:text-slate-400">{s._gc}</td>}
                   <td className="px-2 py-2.5 text-center font-mono">
                     {s._gp - s._gc > 0 ? `+${s._gp - s._gc}` : s._gp - s._gc}
                   </td>
@@ -212,7 +225,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                       <span className="flex justify-center gap-1">
                         {forma.length > 0
                           ? forma.map((f, i) => bolaForma(f, i))
-                          : <span className="text-xs text-gray-300">—</span>}
+                          : <span className="text-xs text-slate-400">—</span>}
                       </span>
                     </td>
                   )}
@@ -225,7 +238,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
 
       {/* Legenda de zonas */}
       {zonas.length > 0 && (
-        <div className="flex flex-wrap gap-3 border-t border-gray-200 px-4 py-3 text-xs text-gray-500 dark:border-white/10 dark:text-slate-400">
+        <div className="flex flex-wrap gap-3 border-t border-line px-4 py-3 text-xs text-muted dark:border-white/10 dark:text-slate-400">
           {zonas.map((z) => (
             <span key={z.label} className="flex items-center gap-1.5">
               <span className={cn('h-2 w-2 rounded-sm', z.classes)} />

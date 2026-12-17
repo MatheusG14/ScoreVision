@@ -45,12 +45,12 @@ export default function PaginaCreditos() {
       <section className="mt-6 space-y-4">
         <h2 className="text-lg font-semibold">Fontes de dados e imagens</h2>
         {FONTES.map((f) => (
-          <div key={f.nome} className="rounded-xl border border-gray-200 p-4 dark:border-white/10">
+          <div key={f.nome} className="rounded-xl border border-line p-4 dark:border-white/10">
             <p className="font-semibold">{f.nome}</p>
-            <p className="mt-1 text-sm text-gray-600 dark:text-slate-400">{f.tipo}</p>
-            <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">Licença: {f.licenca}</p>
+            <p className="mt-1 text-sm text-muted dark:text-slate-400">{f.tipo}</p>
+            <p className="mt-1 text-xs text-muted dark:text-slate-400">Licença: {f.licenca}</p>
             {f.url && (
-              <a href={f.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-medium text-primary-600 hover:underline dark:text-primary-400">
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-medium text-brand-deep hover:underline dark:text-primary-400">
                 Visitar fonte →
               </a>
             )}
@@ -60,7 +60,7 @@ export default function PaginaCreditos() {
 
       <section className="mt-6">
         <h2 className="text-lg font-semibold">Como funciona a importação</h2>
-        <p className="mt-2 text-sm text-gray-600 dark:text-slate-400">
+        <p className="mt-2 text-sm text-muted dark:text-slate-400">
           O catálogo de ligas é definido em <code>backend/config/ligas.config.json</code> (ligue/desligue
           com <code>ativa</code>). Escudos são importados por <code>npm run importar:escudos</code> com
           prioridade: arquivo local → SVG do Wikimedia (licença livre) → logo da API → fallback com sigla.

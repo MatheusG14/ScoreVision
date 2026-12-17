@@ -60,17 +60,17 @@ export default function LigasPage() {
   }, [filtradas])
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto max-w-6xl px-4 py-4">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">Ligas</h1>
+          <h1 className="text-xl font-bold text-ink dark:text-white">Ligas</h1>
           <div className="flex items-center gap-2">
             <input
               type="search"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar liga ou país..."
-              className="w-56 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-850 dark:text-white"
+              className="w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-850 dark:text-white"
               aria-label="Buscar ligas"
             />
             <Chip active={somenteFavs} onClick={() => setSomenteFavs(!somenteFavs)}>
@@ -91,7 +91,7 @@ export default function LigasPage() {
           <div className="space-y-6">
             {grupos.map((g) => (
               <section key={g.id}>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-muted dark:text-slate-400">
                   {g.label}
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -109,10 +109,10 @@ export default function LigasPage() {
                           <Escudo nome={l.name_pt || l.name} tamanho={40} className="h-10 w-10" />
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">
+                          <p className="truncate text-sm font-semibold text-ink dark:text-white">
                             {l.name_pt || l.name}
                           </p>
-                          <p className="truncate text-xs text-gray-500 dark:text-slate-400">
+                          <p className="truncate text-xs text-muted dark:text-slate-400">
                             {l.country || 'Internacional'}{l.season ? ` · ${l.season}` : ''}
                           </p>
                         </div>
@@ -121,7 +121,7 @@ export default function LigasPage() {
                           aria-label={fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
                           className={cn(
                             'rounded-full p-1.5 transition-colors',
-                            fav ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400 dark:text-slate-400'
+                            fav ? 'text-amber-500' : 'text-slate-400 hover:text-amber-400 dark:text-slate-400'
                           )}
                         >
                           <svg className="h-5 w-5" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">

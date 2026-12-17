@@ -24,7 +24,7 @@ export function Chip({ children, active, onClick, variant = 'default', className
           ? variant === 'live'
             ? 'border-signal bg-signal text-white'
             : 'border-primary-500 bg-primary-500 text-white'
-          : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/[0.08]',
+          : 'border-slate-300 bg-white text-ink/75 hover:border-slate-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/[0.08]',
         className
       )}
     >

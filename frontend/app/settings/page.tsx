@@ -99,11 +99,11 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto px-4 py-6 max-w-3xl">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Configurações</h1>
-          <p className="text-sm text-gray-500">Personalize áudio, notificações e aparência do ScoreVision.</p>
+          <h1 className="text-2xl font-bold text-ink dark:text-white">Configurações</h1>
+          <p className="text-sm text-muted">Personalize áudio, notificações e aparência do ScoreVision.</p>
         </div>
 
         {saveStatus && (
@@ -125,14 +125,14 @@ export default function SettingsPage() {
                 className={`p-4 rounded-lg border text-left transition-all ${
                   theme === 'light'
                     ? 'border-primary-600 bg-primary-50/50 dark:bg-midnight-800 ring-2 ring-primary-500'
-                    : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800'
+                    : 'border-line hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800'
                 }`}
               >
                 <div className="flex items-center space-x-2 font-medium mb-1">
                   <span>☀️</span>
                   <span>Tema Claro</span>
                 </div>
-                <p className="text-xs text-gray-500">Visual limpo com fundo branco</p>
+                <p className="text-xs text-muted">Visual limpo com fundo branco</p>
               </button>
 
               <button
@@ -140,14 +140,14 @@ export default function SettingsPage() {
                 className={`p-4 rounded-lg border text-left transition-all ${
                   theme === 'dark'
                     ? 'border-primary-600 bg-primary-50/50 dark:bg-midnight-800 ring-2 ring-primary-500'
-                    : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800'
+                    : 'border-line hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800'
                 }`}
               >
                 <div className="flex items-center space-x-2 font-medium mb-1">
                   <span>🌙</span>
                   <span>Tema Escuro</span>
                 </div>
-                <p className="text-xs text-gray-500">Ideal para ambientes noturnos</p>
+                <p className="text-xs text-muted">Ideal para ambientes noturnos</p>
               </button>
             </div>
           </section>
@@ -160,7 +160,7 @@ export default function SettingsPage() {
                   <span>🔊</span>
                   <span>Efeitos Sonoros em Tempo Real</span>
                 </h2>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-muted mt-1">
                   Áudios imediatos para gols, expulsões e apito do árbitro.
                 </p>
               </div>
@@ -179,7 +179,7 @@ export default function SettingsPage() {
             <div>
               <div className="flex justify-between text-sm mb-2">
                 <span className="font-medium">Volume dos Efeitos</span>
-                <span className="text-gray-500 font-mono">{soundConfig.volume}%</span>
+                <span className="text-muted font-mono">{soundConfig.volume}%</span>
               </div>
               <input
                 type="range"
@@ -196,20 +196,20 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between py-2">
               <div>
                 <span className="font-medium text-sm block">Tocar somente em jogos dos meus favoritos</span>
-                <span className="text-xs text-gray-500">Silencia partidas de outros clubes.</span>
+                <span className="text-xs text-muted">Silencia partidas de outros clubes.</span>
               </div>
               <input
                 type="checkbox"
                 checked={soundConfig.favoritesOnly}
                 onChange={(e) => setSoundConfig((prev) => ({ ...prev, favoritesOnly: e.target.checked }))}
                 disabled={!soundConfig.enabled}
-                className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                className="h-4 w-4 rounded border-slate-300 text-brand-deep focus:ring-primary-500"
               />
             </div>
 
             {/* Sons por Tipo de Evento */}
             <div className="pt-2">
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-3">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-3">
                 Eventos Habilitados
               </span>
               <div className="space-y-3">
@@ -231,7 +231,7 @@ export default function SettingsPage() {
                       checked={soundConfig.events[key as keyof SoundPreferences['events']]}
                       onChange={() => handleToggleEventSound(key as keyof SoundPreferences['events'])}
                       disabled={!soundConfig.enabled}
-                      className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                      className="h-4 w-4 rounded border-slate-300 text-brand-deep focus:ring-primary-500"
                     />
                   </div>
                 ))}
@@ -243,21 +243,21 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={() => handleTestSound('goal')}
-                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-slate-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
               >
                 ▶ Testar Gol
               </button>
               <button
                 type="button"
                 onClick={() => handleTestSound('red_card')}
-                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-slate-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
               >
                 ▶ Testar Vermelho
               </button>
               <button
                 type="button"
                 onClick={() => handleTestSound('whistle_start')}
-                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-slate-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
               >
                 ▶ Testar Apito
               </button>
@@ -271,7 +271,7 @@ export default function SettingsPage() {
                 <span>🔔</span>
                 <span>Notificações Push</span>
               </h2>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-muted mt-1">
                 Receba alertas de início de partida e gols mesmo em segundo plano.
               </p>
             </div>

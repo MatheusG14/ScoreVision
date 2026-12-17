@@ -49,18 +49,18 @@ export default function TimesPage() {
   }, [teams, busca, pais, somenteFavs, isTimeFavorito])
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <main className="container mx-auto max-w-5xl px-4 py-4">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Times {filtrados.length > 0 && <span className="text-sm font-normal text-slate-400 dark:text-slate-500">({filtrados.length})</span>}
+            <h1 className="text-xl font-bold tracking-tight text-ink dark:text-white">
+              Times {filtrados.length > 0 && <span className="text-sm font-normal text-slate-500 dark:text-slate-500">({filtrados.length})</span>}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Clubes disponíveis na plataforma</p>
+            <p className="text-xs text-muted dark:text-slate-400">Clubes disponíveis na plataforma</p>
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
               <input
@@ -68,7 +68,7 @@ export default function TimesPage() {
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
                 placeholder="Buscar time..."
-                className="w-52 rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                className="w-52 rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
                 aria-label="Buscar times"
               />
             </div>
@@ -100,13 +100,13 @@ export default function TimesPage() {
               return (
                 <div
                   key={t.id}
-                  className="group relative flex items-center gap-3 rounded-card border border-slate-200 bg-white p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md dark:border-white/[0.07] dark:bg-midnight-850 dark:hover:border-primary-400/30 dark:hover:bg-midnight-800"
+                  className="group relative flex items-center gap-3 rounded-card border border-line bg-white p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md dark:border-white/[0.07] dark:bg-midnight-850 dark:hover:border-primary-400/30 dark:hover:bg-midnight-800"
                 >
                   <Link href={`/time/${t.id}`} className="flex min-w-0 flex-1 items-center gap-3" aria-label={`Ver ${t.name_pt || t.name}`}>
                     <Escudo nome={t.name_pt || t.name} sigla={t.code} logo={t.logo_url} tamanho={36} className="h-9 w-9 shrink-0" />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{t.name_pt || t.name}</p>
-                      <p className="truncate text-xs text-slate-500 dark:text-slate-400">{t.country || ''}</p>
+                      <p className="truncate text-sm font-semibold text-ink dark:text-slate-100">{t.name_pt || t.name}</p>
+                      <p className="truncate text-xs text-muted dark:text-slate-400">{t.country || ''}</p>
                     </div>
                   </Link>
                   <button

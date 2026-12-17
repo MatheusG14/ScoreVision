@@ -107,7 +107,7 @@ export default function PaginaIA() {
   return (
     <main className="mx-auto max-w-2xl px-4 pb-28 pt-4">
       <h1 className="text-xl font-bold">Análise por IA</h1>
-      <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">Pergunte sobre futebol. Respostas baseadas nos dados disponíveis.</p>
+      <p className="mt-1 text-sm text-muted dark:text-slate-400">Pergunte sobre futebol. Respostas baseadas nos dados disponíveis.</p>
 
       {/* Insights automáticos */}
       {insights.length > 0 && (
@@ -119,9 +119,9 @@ export default function PaginaIA() {
                 <Link
                   key={i}
                   href={`/jogo/${j.id}`}
-                  className="min-w-[220px] rounded-2xl border border-gray-200 bg-white p-3 transition-shadow hover:shadow-md dark:border-white/10 dark:bg-midnight-800"
+                  className="min-w-[220px] rounded-2xl border border-line bg-white p-3 transition-shadow hover:shadow-md dark:border-white/10 dark:bg-midnight-800"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-400">{ins.titulo}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-deep dark:text-primary-400">{ins.titulo}</p>
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <span className="truncate text-sm font-medium">{j.home_team_name}</span>
                     <span className="rounded-lg bg-gray-100 px-2 py-0.5 text-xs font-bold dark:bg-midnight-700">
@@ -139,8 +139,8 @@ export default function PaginaIA() {
       {/* Chat */}
       <section className="mt-4 space-y-3" aria-live="polite" aria-label="Conversa com a IA">
         {mensagens.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-gray-300 p-6 text-center dark:border-white/10">
-            <p className="text-sm text-gray-500 dark:text-slate-400">
+          <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center dark:border-white/10">
+            <p className="text-sm text-muted dark:text-slate-400">
               Pergunte algo como <em>"Resumo dos jogos de hoje"</em> ou <em>"Quem está ao vivo agora?"</em>
             </p>
           </div>
@@ -152,10 +152,10 @@ export default function PaginaIA() {
               'max-w-[85%] rounded-2xl px-4 py-3 text-sm',
               m.papel === 'usuario'
                 ? 'bg-primary-600 text-white'
-                : 'border border-gray-200 bg-white dark:border-white/10 dark:bg-midnight-800'
+                : 'border border-line bg-white dark:border-white/10 dark:bg-midnight-800'
             )}>
               {m.analisando ? (
-                <div className="flex items-center gap-2 text-gray-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-muted dark:text-slate-400">
                   <span className="flex gap-1" aria-hidden="true">
                     {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary-500" style={{ animationDelay: `${i * 150}ms` }} />)}
                   </span>
@@ -167,7 +167,7 @@ export default function PaginaIA() {
                   {m.pontos && m.pontos.length > 0 && (
                     <ul className="mt-2 space-y-1">
                       {m.pontos.map((p, i) => (
-                        <li key={i} className="flex gap-1.5 text-xs text-gray-600 dark:text-slate-400">
+                        <li key={i} className="flex gap-1.5 text-xs text-muted dark:text-slate-400">
                           <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-primary-500" />{p}
                         </li>
                       ))}
@@ -176,7 +176,7 @@ export default function PaginaIA() {
                   {m.erro && <p className="mt-2 text-[11px] text-amber-600 dark:text-amber-400">{m.erro}</p>}
                 </>
               )}
-              <p className={cn('mt-1 text-right text-[10px]', m.papel === 'usuario' ? 'text-primary-100' : 'text-gray-400')}>{m.hora}</p>
+              <p className={cn('mt-1 text-right text-[10px]', m.papel === 'usuario' ? 'text-primary-100' : 'text-slate-500')}>{m.hora}</p>
             </div>
           </div>
         ))}
@@ -190,7 +190,7 @@ export default function PaginaIA() {
             <button
               key={s}
               onClick={() => enviar(s)}
-              className="rounded-full border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-primary-400 hover:text-primary-600 dark:border-white/10 dark:text-slate-400"
+              className="rounded-full border border-slate-300 px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-primary-400 hover:text-primary-600 dark:border-white/10 dark:text-slate-400"
             >
               {s}
             </button>
@@ -203,7 +203,7 @@ export default function PaginaIA() {
         onSubmit={(e) => { e.preventDefault(); enviar(pergunta) }}
         className="fixed bottom-24 left-1/2 z-40 w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
       >
-        <div className="flex items-center gap-2 rounded-2xl border border-gray-300 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-midnight-800">
+        <div className="flex items-center gap-2 rounded-2xl border border-slate-300 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-midnight-800">
           <input
             ref={inputRef}
             value={pergunta}
@@ -222,7 +222,7 @@ export default function PaginaIA() {
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" /></svg>
           </button>
         </div>
-        <p className="mt-1 text-center text-[10px] text-gray-400">Estimativa gerada por IA a partir dos dados disponíveis. Pode conter imprecisões.</p>
+        <p className="mt-1 text-center text-[10px] text-slate-500">Estimativa gerada por IA a partir dos dados disponíveis. Pode conter imprecisões.</p>
       </form>
     </main>
   )

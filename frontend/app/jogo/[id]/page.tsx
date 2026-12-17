@@ -243,7 +243,7 @@ export default function JogoPage() {
   const aoVivo = categoriaStatus(match.status) === 'ao_vivo' || match.status === 'HT'
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       {/* Cabeçalho da partida */}
       <div className="sticky top-16 z-40 border-b bg-white/95 backdrop-blur dark:bg-midnight-850/95">
         <div className="container mx-auto max-w-4xl px-4 py-3">
@@ -255,7 +255,7 @@ export default function JogoPage() {
             <div className="flex flex-col items-center" aria-live="polite">
               <div className="flex items-center gap-2 text-2xl font-bold tabular-nums">
                 <span>{match.home_score}</span>
-                <span className="text-gray-400">-</span>
+                <span className="text-slate-500">-</span>
                 <span>{match.away_score}</span>
               </div>
               <Badge status={badgeStatus(match.status)} minuto={match.minute ?? match.elapsed_time} />
@@ -265,7 +265,7 @@ export default function JogoPage() {
               <span className="truncate text-sm font-medium">{match.away_team_name}</span>
             </div>
           </div>
-          <div className="mt-1 text-center text-xs text-gray-500 dark:text-slate-400">
+          <div className="mt-1 text-center text-xs text-muted dark:text-slate-400">
             {match.league_name && <span>{match.league_name}</span>}
             {match.round && <span> · {match.round}</span>}
             {match.stadium && <span> · {match.stadium}</span>}
@@ -289,10 +289,10 @@ export default function JogoPage() {
             {/* Informações */}
             <div className="rounded-lg border bg-white p-4 dark:border-white/10 dark:bg-midnight-850">
               <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                <div><span className="text-gray-500">Estádio:</span> <span className="font-medium">{match.stadium || '-'}</span></div>
-                <div><span className="text-gray-500">Árbitro:</span> <span className="font-medium">{match.referee || '-'}</span></div>
-                <div><span className="text-gray-500">Público:</span> <span className="font-medium">{match.attendance ? match.attendance.toLocaleString('pt-BR') : '-'}</span></div>
-                <div><span className="text-gray-500">Rodada:</span> <span className="font-medium">{match.round || '-'}</span></div>
+                <div><span className="text-muted">Estádio:</span> <span className="font-medium">{match.stadium || '-'}</span></div>
+                <div><span className="text-muted">Árbitro:</span> <span className="font-medium">{match.referee || '-'}</span></div>
+                <div><span className="text-muted">Público:</span> <span className="font-medium">{match.attendance ? match.attendance.toLocaleString('pt-BR') : '-'}</span></div>
+                <div><span className="text-muted">Rodada:</span> <span className="font-medium">{match.round || '-'}</span></div>
               </div>
             </div>
 
@@ -300,18 +300,18 @@ export default function JogoPage() {
             <div className="rounded-lg border bg-white p-4 dark:border-white/10 dark:bg-midnight-850">
               <h3 className="mb-3 text-sm font-semibold">Últimos lances</h3>
               {events.length === 0 ? (
-                <p className="text-sm text-gray-500">Nenhum evento registrado ainda.</p>
+                <p className="text-sm text-muted">Nenhum evento registrado ainda.</p>
               ) : (
                 <div className="space-y-3">
                   {events.slice(-5).reverse().map((event, idx) => (
                     <div key={event.id || idx} className="flex items-center gap-3 text-sm">
-                      <span className="w-10 font-mono text-xs font-semibold text-gray-500">
+                      <span className="w-10 font-mono text-xs font-semibold text-muted">
                         {event.elapsed ? `${event.elapsed}'` : '-'}
                       </span>
                       <Escudo nome={event.team_name} logo={event.team_logo} tamanho={24} className="h-6 w-6" />
                       <span className="flex-1">
                         <span className="font-medium">{event.player_name || 'Jogador'}</span>
-                        <span className="text-gray-500"> — {event.detail || event.type}</span>
+                        <span className="text-muted"> — {event.detail || event.type}</span>
                       </span>
                     </div>
                   ))}
@@ -366,13 +366,13 @@ export default function JogoPage() {
                         <Escudo nome={lineup.team_name} tamanho={24} className="h-6 w-6" />
                         {lineup.team_name}
                       </span>
-                      <span className="text-xs text-gray-500">{lineup.formation || 'Formação N/D'}</span>
+                      <span className="text-xs text-muted">{lineup.formation || 'Formação N/D'}</span>
                     </div>
-                    {lineup.coach_name && <p className="text-xs text-gray-500">Técnico: {lineup.coach_name}</p>}
+                    {lineup.coach_name && <p className="text-xs text-muted">Técnico: {lineup.coach_name}</p>}
                     <div className="space-y-1.5">
                       {lineup.players?.filter((p: LineupPlayer) => p.is_starting).map((player: LineupPlayer) => (
                         <div key={player.id} className="flex items-center gap-2 text-sm">
-                          <span className="w-6 font-mono text-xs text-gray-400">{player.shirt_number || '-'}</span>
+                          <span className="w-6 font-mono text-xs text-slate-500">{player.shirt_number || '-'}</span>
                           <span className="font-medium">{player.player_name}</span>
                           {player.captain && <span className="text-xs font-bold text-amber-500">(C)</span>}
                         </div>
@@ -394,16 +394,16 @@ export default function JogoPage() {
             ) : (
               <div className="space-y-3">
                 {[...events].reverse().map((event, idx) => (
-                  <div key={event.id || idx} className="flex items-center gap-3 border-b border-gray-100 pb-3 text-sm last:border-0 dark:border-white/10">
-                    <span className="w-10 font-mono text-xs font-bold text-primary-600">
+                  <div key={event.id || idx} className="flex items-center gap-3 border-b border-line pb-3 text-sm last:border-0 dark:border-white/10">
+                    <span className="w-10 font-mono text-xs font-bold text-brand-deep">
                       {event.elapsed ? `${event.elapsed}'` : '-'}
                     </span>
                     <Escudo nome={event.team_name} logo={event.team_logo} tamanho={28} className="h-7 w-7" />
                     <div className="flex-1">
                       <span className="font-semibold">{event.player_name || 'Jogador'}</span>
-                      <span className="text-gray-500"> — {event.detail || event.type}</span>
+                      <span className="text-muted"> — {event.detail || event.type}</span>
                       {event.assist_player_name && (
-                        <span className="block text-xs text-gray-400">Assistência: {event.assist_player_name}</span>
+                        <span className="block text-xs text-slate-500">Assistência: {event.assist_player_name}</span>
                       )}
                     </div>
                   </div>
@@ -441,7 +441,7 @@ export default function JogoPage() {
               <div>
                 <div className="mb-1 flex justify-between text-sm">
                   <span className="font-bold">{Number(match.xg_home || 0).toFixed(2)}</span>
-                  <span className="text-gray-500">Gols esperados (xG)</span>
+                  <span className="text-muted">Gols esperados (xG)</span>
                   <span className="font-bold">{Number(match.xg_away || 0).toFixed(2)}</span>
                 </div>
                 <div className="flex h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-midnight-800">
@@ -450,16 +450,16 @@ export default function JogoPage() {
               </div>
               <div className="grid grid-cols-3 gap-2 text-center text-sm">
                 <div className="rounded-lg bg-gray-100 p-3 dark:bg-midnight-800">
-                  <span className="block text-xs text-gray-500">{match.home_team_name}</span>
-                  <span className="text-base font-bold text-primary-600">{Math.round(Number(match.win_probability_home || 0.4) * 100)}%</span>
+                  <span className="block text-xs text-muted">{match.home_team_name}</span>
+                  <span className="text-base font-bold text-brand-deep">{Math.round(Number(match.win_probability_home || 0.4) * 100)}%</span>
                 </div>
                 <div className="rounded-lg bg-gray-100 p-3 dark:bg-midnight-800">
-                  <span className="block text-xs text-gray-500">Empate</span>
+                  <span className="block text-xs text-muted">Empate</span>
                   <span className="text-base font-bold">{Math.round(Number(match.win_probability_draw || 0.3) * 100)}%</span>
                 </div>
                 <div className="rounded-lg bg-gray-100 p-3 dark:bg-midnight-800">
-                  <span className="block text-xs text-gray-500">{match.away_team_name}</span>
-                  <span className="text-base font-bold text-primary-600">{Math.round(Number(match.win_probability_away || 0.3) * 100)}%</span>
+                  <span className="block text-xs text-muted">{match.away_team_name}</span>
+                  <span className="text-base font-bold text-brand-deep">{Math.round(Number(match.win_probability_away || 0.3) * 100)}%</span>
                 </div>
               </div>
             </div>
@@ -493,7 +493,7 @@ export default function JogoPage() {
             <CardAnalise analise={analise} nomeCasa={match.home_team_name} nomeFora={match.away_team_name} />
             <button
               onClick={async () => { setAnalise(null); setLoadingIA(true); const r = await analisarJogoIA(Number(matchId)); if (r.dados) setAnalise(r.dados); setLoadingIA(false) }}
-              className="w-full rounded-xl border border-gray-300 py-2.5 text-sm font-semibold dark:border-white/10"
+              className="w-full rounded-xl border border-slate-300 py-2.5 text-sm font-semibold dark:border-white/10"
             >
               Gerar nova análise
             </button>

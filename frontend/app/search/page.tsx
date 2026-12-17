@@ -40,7 +40,7 @@ export default function SearchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
+    <div className="min-h-screen bg-paper dark:bg-midnight-950">
       <div className="container mx-auto px-4 py-6">
         <h1 className="mb-6 text-2xl font-bold">Buscar</h1>
 
@@ -51,7 +51,7 @@ export default function SearchPage() {
             value={query}
             onChange={handleSearch}
             placeholder="Buscar times, jogadores ou campeonatos..."
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-midnight-800"
+            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-midnight-800"
             autoFocus
           />
         </div>
@@ -64,7 +64,7 @@ export default function SearchPage() {
         ) : query.length < 2 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <svg
-              className="h-12 w-12 text-gray-400"
+              className="h-12 w-12 text-slate-500"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -76,13 +76,13 @@ export default function SearchPage() {
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-            <p className="mt-2 text-sm text-gray-600 dark:text-slate-400">
+            <p className="mt-2 text-sm text-muted dark:text-slate-400">
               Digite pelo menos 2 caracteres para buscar
             </p>
           </div>
         ) : results.teams.length === 0 && results.players.length === 0 && results.leagues.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <p className="text-sm text-gray-600 dark:text-slate-400">
+            <p className="text-sm text-muted dark:text-slate-400">
               Nenhum resultado encontrado para "{query}"
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function SearchPage() {
                       <div>
                         <span className="font-medium">{player.name}</span>
                         {player.position && (
-                          <span className="ml-2 text-xs text-gray-600 dark:text-slate-400">
+                          <span className="ml-2 text-xs text-muted dark:text-slate-400">
                             {player.position}
                           </span>
                         )}

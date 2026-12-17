@@ -44,7 +44,7 @@ function LinhaPartida({ m }: { m: Match }) {
       <span
         className={cn(
           'truncate text-sm',
-          ehVencedor ? 'text-gray-900 dark:text-white' : 'text-gray-600 dark:text-slate-300'
+          ehVencedor ? 'text-ink dark:text-white' : 'text-muted dark:text-slate-300'
         )}
       >
         {nome || 'A definir'}
@@ -53,7 +53,7 @@ function LinhaPartida({ m }: { m: Match }) {
   )
 
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-midnight-850">
+    <div className="flex items-center gap-3 rounded-lg border border-line bg-white px-3 py-2.5 dark:border-white/10 dark:bg-midnight-850">
       {lado(m.home_team_name, m.home_team_logo, v === 'home', false)}
       <span className="flex w-16 shrink-0 flex-col items-center">
         {finalizado || aoVivo ? (
@@ -61,7 +61,7 @@ function LinhaPartida({ m }: { m: Match }) {
             <span
               className={cn(
                 'font-mono text-xs font-bold tabular-nums',
-                aoVivo ? 'text-signal-500' : 'text-gray-700 dark:text-slate-200'
+                aoVivo ? 'text-signal-500' : 'text-ink/75 dark:text-slate-200'
               )}
             >
               {m.home_score}–{m.away_score}
@@ -69,7 +69,7 @@ function LinhaPartida({ m }: { m: Match }) {
             {aoVivo && <span className="text-[9px] font-bold uppercase text-signal-500">Ao vivo</span>}
           </>
         ) : (
-          <span className="text-[10px] text-gray-400 dark:text-slate-500">
+          <span className="text-[10px] text-slate-500 dark:text-slate-500">
             {m.scheduled_date
               ? new Date(m.scheduled_date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
               : '—'}
@@ -109,10 +109,10 @@ export function ChaveamentoView({ matches, loading, somenteMataMata, titulo }: P
 
   return (
     <div className="space-y-5">
-      {titulo && <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">{titulo}</h3>}
+      {titulo && <h3 className="text-sm font-bold uppercase tracking-wider text-muted dark:text-slate-400">{titulo}</h3>}
       {fases.map((fase) => (
         <section key={fase.nome}>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted dark:text-slate-400">
             {fase.nome}
           </h4>
           <div className="grid gap-2 sm:grid-cols-2">

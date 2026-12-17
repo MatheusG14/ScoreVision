@@ -84,7 +84,7 @@ export function SecaoClassificacao({ league, temporada }: Props) {
           titulo="Chaveamento"
         />
         {status === 'not_started' && !loading && (
-          <p className="mt-3 text-center text-xs text-gray-500 dark:text-slate-400">
+          <p className="mt-3 text-center text-xs text-muted dark:text-slate-400">
             {meta?.message || 'A temporada ainda não foi iniciada.'}
           </p>
         )}
@@ -97,7 +97,7 @@ export function SecaoClassificacao({ league, temporada }: Props) {
     return (
       <div className="space-y-4">
         <div>
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted dark:text-slate-400">
             Fase de liga
           </h3>
           {renderTabela()}
@@ -152,7 +152,7 @@ export function SecaoClassificacao({ league, temporada }: Props) {
           timeFavoritoId={timeFavorito}
         />
         {!loading && standings.length > 0 && meta?.updated_at && (
-          <p className="mt-2 text-right text-[11px] text-gray-400 dark:text-slate-500">
+          <p className="mt-2 text-right text-[11px] text-slate-500 dark:text-slate-500">
             {status === 'stale' ? 'Dados salvos · ' : ''}Atualizado em {formatarData(meta.updated_at)}
             {meta.season ? ` · Temporada ${meta.season}` : ''}
           </p>
