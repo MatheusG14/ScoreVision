@@ -225,7 +225,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                       <span className="flex justify-center gap-1">
                         {forma.length > 0
                           ? forma.map((f, i) => bolaForma(f, i))
-                          : <span className="text-xs text-slate-400">—</span>}
+                          : <span className="text-xs text-slate-500 dark:text-slate-400">—</span>}
                       </span>
                     </td>
                   )}
