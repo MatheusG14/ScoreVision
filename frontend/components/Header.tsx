@@ -40,12 +40,20 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center" aria-label="ScoreVision — página inicial">
+          <Link
+            href="/"
+            aria-label="ScoreVision - início"
+            className="flex items-center rounded-xl transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-midnight-900"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={theme === 'dark' ? '/scorevision-horizontal-escura.svg' : '/scorevision-horizontal-clara.svg'}
-              alt="ScoreVision"
-              className="h-9 w-auto"
+              src="/scorevision-icone-app.svg"
+              alt=""
+              aria-hidden="true"
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-xl"
+              draggable={false}
             />
           </Link>
 
