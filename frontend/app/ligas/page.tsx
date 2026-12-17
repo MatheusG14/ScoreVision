@@ -62,7 +62,7 @@ export default function LigasPage() {
   }, [filtradas])
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <main className="container mx-auto max-w-6xl px-4 py-4">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-xl font-bold text-gray-900 dark:text-white">Ligas</h1>
@@ -72,7 +72,7 @@ export default function LigasPage() {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar liga ou país..."
-              className="w-56 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-56 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-850 dark:text-white"
               aria-label="Buscar ligas"
             />
             <Chip active={somenteFavs} onClick={() => setSomenteFavs(!somenteFavs)}>
@@ -82,7 +82,7 @@ export default function LigasPage() {
         </div>
 
         {loading ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-24" />)}
           </div>
         ) : error ? (
@@ -93,17 +93,17 @@ export default function LigasPage() {
           <div className="space-y-6">
             {grupos.map((g) => (
               <section key={g.id}>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                   {g.label}
                 </h2>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {g.ligas.map((l) => {
                     const fav = isLigaFavorita(l.id)
                     return (
                       <Link
                         key={l.id}
                         href={`/liga/${l.id}`}
-                        className="group flex items-center gap-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900"
+                        className="group flex items-center gap-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-white/10 dark:bg-midnight-850"
                       >
                         {l.logo_url ? (
                           <img src={l.logo_url} alt="" className="h-10 w-10 rounded object-contain" loading="lazy" />
@@ -114,7 +114,7 @@ export default function LigasPage() {
                           <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">
                             {l.name_pt || l.name}
                           </p>
-                          <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                          <p className="truncate text-xs text-gray-500 dark:text-slate-400">
                             {l.country || 'Internacional'}{l.season ? ` · ${l.season}` : ''}
                           </p>
                         </div>
@@ -123,7 +123,7 @@ export default function LigasPage() {
                           aria-label={fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
                           className={cn(
                             'rounded-full p-1.5 transition-colors',
-                            fav ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400 dark:text-gray-600'
+                            fav ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400 dark:text-slate-400'
                           )}
                         >
                           <svg className="h-5 w-5" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">

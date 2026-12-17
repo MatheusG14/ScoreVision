@@ -99,7 +99,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <main className="container mx-auto px-4 py-6 max-w-3xl">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Configurações</h1>
@@ -114,7 +114,7 @@ export default function SettingsPage() {
 
         <div className="space-y-6">
           {/* Seção 1: Tema da Interface */}
-          <section className="rounded-lg border bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <section className="rounded-lg border bg-white p-6 shadow-sm dark:border-white/10 dark:bg-midnight-850">
             <h2 className="text-lg font-semibold mb-4 flex items-center space-x-2">
               <span>🎨</span>
               <span>Aparência e Tema</span>
@@ -124,8 +124,8 @@ export default function SettingsPage() {
                 onClick={() => setTheme('light')}
                 className={`p-4 rounded-lg border text-left transition-all ${
                   theme === 'light'
-                    ? 'border-primary-600 bg-primary-50/50 dark:bg-gray-800 ring-2 ring-primary-500'
-                    : 'border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800'
+                    ? 'border-primary-600 bg-primary-50/50 dark:bg-midnight-800 ring-2 ring-primary-500'
+                    : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800'
                 }`}
               >
                 <div className="flex items-center space-x-2 font-medium mb-1">
@@ -139,8 +139,8 @@ export default function SettingsPage() {
                 onClick={() => setTheme('dark')}
                 className={`p-4 rounded-lg border text-left transition-all ${
                   theme === 'dark'
-                    ? 'border-primary-600 bg-primary-50/50 dark:bg-gray-800 ring-2 ring-primary-500'
-                    : 'border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800'
+                    ? 'border-primary-600 bg-primary-50/50 dark:bg-midnight-800 ring-2 ring-primary-500'
+                    : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-midnight-800'
                 }`}
               >
                 <div className="flex items-center space-x-2 font-medium mb-1">
@@ -153,8 +153,8 @@ export default function SettingsPage() {
           </section>
 
           {/* Seção 2: Efeitos Sonoros (ScoreVision Sound) */}
-          <section className="rounded-lg border bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 space-y-5">
-            <div className="flex items-center justify-between border-b pb-4 dark:border-gray-800">
+          <section className="rounded-lg border bg-white p-6 shadow-sm dark:border-white/10 dark:bg-midnight-850 space-y-5">
+            <div className="flex items-center justify-between border-b pb-4 dark:border-white/10">
               <div>
                 <h2 className="text-lg font-semibold flex items-center space-x-2">
                   <span>🔊</span>
@@ -239,25 +239,25 @@ export default function SettingsPage() {
             </div>
 
             {/* Testar Sons */}
-            <div className="pt-3 border-t dark:border-gray-800 flex flex-wrap gap-2">
+            <div className="pt-3 border-t dark:border-white/10 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => handleTestSound('goal')}
-                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
               >
                 ▶ Testar Gol
               </button>
               <button
                 type="button"
                 onClick={() => handleTestSound('red_card')}
-                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
               >
                 ▶ Testar Vermelho
               </button>
               <button
                 type="button"
                 onClick={() => handleTestSound('whistle_start')}
-                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:hover:bg-midnight-800"
               >
                 ▶ Testar Apito
               </button>
@@ -265,7 +265,7 @@ export default function SettingsPage() {
           </section>
 
           {/* Seção 3: Notificações */}
-          <section className="rounded-lg border bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 flex items-center justify-between">
+          <section className="rounded-lg border bg-white p-6 shadow-sm dark:border-white/10 dark:bg-midnight-850 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold flex items-center space-x-2">
                 <span>🔔</span>

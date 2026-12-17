@@ -3,27 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 241, 245, 249;
   --background-end-rgb: 255, 255, 255;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+.dark {
+  --foreground-rgb: 241, 245, 249;
+  --background-start-rgb: 6, 11, 22;
+  --background-end-rgb: 10, 19, 34;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: rgb(var(--background-start-rgb));
+}
+
+.dark body {
+  background: #060B16;
 }
 
 @layer utilities {
@@ -49,12 +46,12 @@ body {
   --sv-space-6: 1.5rem;
   --sv-space-8: 2rem;
 
-  --sv-ao-vivo: #dc2626;
+  --sv-ao-vivo: #ff6b1a;
   --sv-intervalo: #d97706;
-  --sv-finalizado: #6b7280;
-  --sv-vitoria: #16a34a;
+  --sv-finalizado: #64748b;
+  --sv-vitoria: #22c55e;
   --sv-empate: #eab308;
-  --sv-derrota: #dc2626;
+  --sv-derrota: #ef4444;
 
   --sv-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --sv-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -76,7 +73,7 @@ body {
 
 /* Foco visível acessível (WCAG AA) */
 :focus-visible {
-  outline: 2px solid var(--sv-ao-vivo);
+  outline: 2px solid #38bdf8;
   outline-offset: 2px;
   border-radius: var(--sv-radius-sm);
 }
@@ -84,18 +81,18 @@ body {
 /* Tokens semânticos por tema (alinhados às classes light/dark do ThemeProvider) */
 :root {
   --sv-surface: #ffffff;
-  --sv-surface-alt: #f9fafb;
-  --sv-border: #e5e7eb;
-  --sv-text: #111827;
-  --sv-text-muted: #6b7280;
+  --sv-surface-alt: #f1f5f9;
+  --sv-border: #e2e8f0;
+  --sv-text: #0f172a;
+  --sv-text-muted: #475569;
 }
 
 .dark {
-  --sv-surface: #111827;
-  --sv-surface-alt: #1f2937;
-  --sv-border: #374151;
-  --sv-text: #f9fafb;
-  --sv-text-muted: #9ca3af;
+  --sv-surface: #0e1626;
+  --sv-surface-alt: #16233b;
+  --sv-border: #1f2c49;
+  --sv-text: #f1f5f9;
+  --sv-text-muted: #94a3b8;
 }
 
 /* Animações personalizadas */
@@ -170,26 +167,22 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #1f2937;
+  background: #94a3b8;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+  background: #2a3d63;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+  background: #3b548a;
 }

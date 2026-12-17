@@ -39,16 +39,16 @@ export default function PlayerPage() {
   if (!player) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-600 dark:text-gray-400">Jogador não encontrado</p>
+        <p className="text-gray-600 dark:text-slate-400">Jogador não encontrado</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <div className="container mx-auto px-4 py-6">
         {/* Header do Jogador */}
-        <div className="mb-6 rounded-lg border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+        <div className="mb-6 rounded-lg border bg-white p-6 dark:border-white/10 dark:bg-midnight-850">
           <div className="flex items-center space-x-6">
             {player.photo_url && (
               <Image
@@ -62,18 +62,18 @@ export default function PlayerPage() {
             <div>
               <h1 className="text-2xl font-bold">{player.name}</h1>
               {player.position && (
-                <p className="text-gray-600 dark:text-gray-400">{player.position}</p>
+                <p className="text-gray-600 dark:text-slate-400">{player.position}</p>
               )}
               {player.nationality && (
-                <p className="text-gray-600 dark:text-gray-400">{player.nationality}</p>
+                <p className="text-gray-600 dark:text-slate-400">{player.nationality}</p>
               )}
               {player.age && (
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-gray-600 dark:text-slate-400">
                   Idade: {player.age} anos
                 </p>
               )}
               {player.shirt_number && (
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-gray-600 dark:text-slate-400">
                   Camisa: {player.shirt_number}
                 </p>
               )}
@@ -82,9 +82,9 @@ export default function PlayerPage() {
         </div>
 
         {/* Estatísticas da Temporada */}
-        <div className="rounded-lg border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-lg border bg-white p-6 dark:border-white/10 dark:bg-midnight-850">
           <h2 className="mb-4 text-lg font-semibold">Estatísticas da Temporada</h2>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-gray-600 dark:text-slate-400">
             Estatísticas não disponíveis no momento
           </p>
         </div>

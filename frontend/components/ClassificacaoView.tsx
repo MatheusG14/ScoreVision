@@ -83,7 +83,7 @@ export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
                 'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
                 temporadaSel === t
                   ? 'bg-primary-600 text-white'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800'
+                  : 'bg-white text-gray-600 hover:bg-gray-100 dark:bg-midnight-850 dark:text-slate-400 dark:hover:bg-midnight-800'
               )}
             >
               {t}

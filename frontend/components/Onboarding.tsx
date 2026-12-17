@@ -56,10 +56,10 @@ export function Onboarding() {
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center" role="dialog" aria-modal="true" aria-label="Boas-vindas ao ScoreVision">
-      <div className="w-full max-w-md rounded-t-3xl bg-white p-6 pb-8 dark:bg-gray-900 sm:rounded-3xl" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
+      <div className="w-full max-w-md rounded-t-3xl bg-white p-6 pb-8 dark:bg-midnight-850 sm:rounded-3xl" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
         <button
           onClick={fechar}
-          className="absolute right-4 top-4 rounded-lg p-2 text-sm font-medium text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800"
+          className="absolute right-4 top-4 rounded-lg p-2 text-sm font-medium text-gray-500 hover:bg-gray-100 dark:hover:bg-midnight-800"
           aria-label="Pular introdução"
         >
           Pular
@@ -67,15 +67,15 @@ export function Onboarding() {
         <div className="flex flex-col items-center text-center">
           {atual.icone}
           <h2 className="mt-4 text-xl font-bold">{atual.titulo}</h2>
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{atual.texto}</p>
+          <p className="mt-2 text-sm text-gray-600 dark:text-slate-400">{atual.texto}</p>
           <div className="mt-4 flex gap-1.5" aria-hidden="true">
             {PASSOS.map((_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-all ${i === passo ? 'w-6 bg-primary-500' : 'w-1.5 bg-gray-300 dark:bg-gray-700'}`} />
+              <span key={i} className={`h-1.5 rounded-full transition-all ${i === passo ? 'w-6 bg-primary-500' : 'w-1.5 bg-gray-300 dark:bg-midnight-700'}`} />
             ))}
           </div>
           <div className="mt-6 flex w-full gap-3">
             {passo > 0 && (
-              <button onClick={() => setPasso(passo - 1)} className="flex-1 rounded-xl border border-gray-300 py-3 text-sm font-semibold dark:border-gray-700">
+              <button onClick={() => setPasso(passo - 1)} className="flex-1 rounded-xl border border-gray-300 py-3 text-sm font-semibold dark:border-white/10">
                 Voltar
               </button>
             )}

@@ -49,7 +49,7 @@ export default function FavoritesPage() {
   const filtered = favorites.filter((f) => (activeTab === 'all' ? true : f.type === activeTab))
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <main className="container mx-auto px-4 py-6">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Meus Favoritos</h1>
@@ -57,7 +57,7 @@ export default function FavoritesPage() {
         </div>
 
         {/* Abas de filtro */}
-        <div className="mb-6 flex space-x-2 border-b border-gray-200 dark:border-gray-800">
+        <div className="mb-6 flex space-x-2 border-b border-gray-200 dark:border-white/10">
           {(['all', 'team', 'player', 'league'] as const).map((tab) => (
             <button
               key={tab}
@@ -65,7 +65,7 @@ export default function FavoritesPage() {
               className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 whitespace-nowrap capitalize ${
                 activeTab === tab
                   ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               {tab === 'all' && 'Todos'}
@@ -81,7 +81,7 @@ export default function FavoritesPage() {
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary-600 border-t-transparent"></div>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-lg border bg-white p-12 text-center dark:border-gray-800 dark:bg-gray-900">
+          <div className="rounded-lg border bg-white p-12 text-center dark:border-white/10 dark:bg-midnight-850">
             <span className="text-4xl block mb-2">⭐</span>
             <h3 className="text-lg font-semibold mb-1">Nenhum favorito encontrado</h3>
             <p className="text-sm text-gray-500 mb-4">Adicione clubes, atletas ou ligas para receber alertas e acompanhar resultados.</p>
@@ -93,7 +93,7 @@ export default function FavoritesPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((item) => {
               const linkUrl =
                 item.type === 'team'
@@ -105,7 +105,7 @@ export default function FavoritesPage() {
               return (
                 <div
                   key={`${item.type}-${item.id}`}
-                  className="flex items-center justify-between p-4 rounded-lg border bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 hover:shadow-md transition-all"
+                  className="flex items-center justify-between p-4 rounded-lg border bg-white shadow-sm dark:border-white/10 dark:bg-midnight-850 hover:shadow-md transition-all"
                 >
                   <Link href={linkUrl} className="flex items-center space-x-3 flex-1">
                     {item.logo ? (
@@ -114,7 +114,7 @@ export default function FavoritesPage() {
                         alt={item.name}
                         width={40}
                         height={40}
-                        className="h-10 w-10 object-contain rounded-full bg-gray-50 dark:bg-gray-800"
+                        className="h-10 w-10 object-contain rounded-full bg-gray-50 dark:bg-midnight-800"
                       />
                     ) : (
                       <div className="h-10 w-10 rounded-full bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center font-bold text-primary-600 text-sm">

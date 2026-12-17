@@ -10,12 +10,12 @@ export default function OfflinePage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 dark:bg-midnight-950 px-4 text-center">
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-950/50 text-amber-600 font-extrabold text-2xl mb-4">
         📶
       </div>
       <h1 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Você está offline</h1>
-      <p className="mb-6 text-sm text-gray-600 dark:text-gray-400 max-w-sm">
+      <p className="mb-6 text-sm text-gray-600 dark:text-slate-400 max-w-sm">
         Não foi possível conectar à internet. Os dados em cache continuarão disponíveis, e a sincronização em tempo real voltará assim que sua conexão for restabelecida.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
@@ -27,7 +27,7 @@ export default function OfflinePage() {
         </button>
         <Link
           href="/"
-          className="rounded-lg border border-gray-300 dark:border-gray-700 px-6 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          className="rounded-lg border border-gray-300 dark:border-white/10 px-6 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-midnight-800 transition-colors"
         >
           Ver Dados em Cache
         </Link>

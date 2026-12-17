@@ -30,11 +30,11 @@ export function StatBar({ casa, fora, label, chave, className }: StatBarProps) {
       {label && (
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-gray-800 dark:text-gray-200">{casa}</span>
-          <span className="font-medium text-gray-500 dark:text-gray-400">{label}</span>
+          <span className="font-medium text-gray-500 dark:text-slate-400">{label}</span>
           <span className="font-semibold text-gray-800 dark:text-gray-200">{fora}</span>
         </div>
       )}
-      <div className="flex h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-800">
+      <div className="flex h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-midnight-800">
         <div
           className="bg-primary-600 transition-all duration-500"
           style={{ width: `${pctCasa}%` }}

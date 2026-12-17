@@ -98,7 +98,7 @@ export default function LigaPage() {
           <div className="space-y-2"><Skeleton className="h-5 w-48" /><Skeleton className="h-3 w-32" /></div>
         </div>
         <Skeleton className="mb-4 h-10 w-full" />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-36" />)}
         </div>
       </div>
@@ -116,9 +116,9 @@ export default function LigaPage() {
   const fav = isLigaFavorita(ligaId)
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       {/* Cabeçalho da liga */}
-      <div className="border-b bg-white dark:border-gray-800 dark:bg-gray-900">
+      <div className="border-b bg-white dark:border-white/10 dark:bg-midnight-850">
         <div className="container mx-auto flex max-w-5xl items-center gap-4 px-4 py-5">
           {league.logo_url ? (
             <img src={league.logo_url} alt="" className="h-14 w-14 rounded-lg object-contain" />
@@ -129,14 +129,14 @@ export default function LigaPage() {
             <h1 className="truncate text-xl font-bold text-gray-900 dark:text-white">
               {league.name_pt || league.name}
             </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-gray-500 dark:text-slate-400">
               {league.country || 'Internacional'}{league.season ? ` · Temporada ${league.season}` : ''}
             </p>
           </div>
           <button
             onClick={() => alternarLiga(ligaId)}
             aria-label={fav ? 'Remover dos favoritos' : 'Favoritar liga'}
-            className={fav ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400 dark:text-gray-600'}
+            className={fav ? 'text-amber-500' : 'text-gray-300 hover:text-amber-400 dark:text-slate-400'}
           >
             <svg className="h-7 w-7" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
@@ -165,10 +165,10 @@ export default function LigaPage() {
             ) : (
               jogosPorRodada.map(([rodada, jogos]) => (
                 <section key={rodada}>
-                  <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                     {rodada}
                   </h2>
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {jogos.map((m) => <MatchCard key={m.id} match={m} showLeague={false} />)}
                   </div>
                 </section>
@@ -184,7 +184,7 @@ export default function LigaPage() {
         )}
 
         {activeTab === 'artilheiros' && (
-          <div className="mt-4 rounded-lg border bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+          <div className="mt-4 rounded-lg border bg-white p-4 dark:border-white/10 dark:bg-midnight-850">
             <h3 className="mb-4 text-sm font-semibold">Artilharia</h3>
             {scorers.length === 0 ? (
               <EmptyState title="Sem dados" description="A artilharia desta liga ainda não está disponível." />
@@ -209,12 +209,12 @@ export default function LigaPage() {
             {teams.length === 0 ? (
               <EmptyState title="Times indisponíveis" description="Não foi possível carregar os participantes." />
             ) : (
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {teams.map((t) => (
                   <Link
                     key={t.id}
                     href={`/time/${t.id}`}
-                    className="flex items-center gap-3 rounded-lg border bg-white p-3 transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900"
+                    className="flex items-center gap-3 rounded-lg border bg-white p-3 transition-shadow hover:shadow-md dark:border-white/10 dark:bg-midnight-850"
                   >
                     <Escudo nome={t.name_pt || t.name} sigla={t.code} logo={t.logo_url} tamanho={32} className="h-8 w-8" />
                     <span className="truncate text-sm font-medium">{t.name_pt || t.name}</span>

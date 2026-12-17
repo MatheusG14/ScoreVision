@@ -68,16 +68,16 @@ export default function EscalacoesPage() {
   const exibidos = somenteComEscalacao ? jogos : jogos
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <main className="container mx-auto max-w-5xl px-4 py-4">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">Escalações</h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-gray-500 dark:text-slate-400">
               Jogos de hoje com escalação divulgada
             </p>
           </div>
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
             <input
               type="checkbox"
               checked={somenteComEscalacao}
@@ -106,7 +106,7 @@ export default function EscalacoesPage() {
               return (
                 <section
                   key={match.id}
-                  className="rounded-lg border bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+                  className="rounded-lg border bg-white p-4 dark:border-white/10 dark:bg-midnight-850"
                 >
                   {/* Cabeçalho do jogo */}
                   <div className="mb-4 flex items-center justify-between">
@@ -154,7 +154,7 @@ export default function EscalacoesPage() {
                               </summary>
                               <div className="mt-2 flex flex-wrap gap-1.5">
                                 {reservas.map((p) => (
-                                  <span key={p.id} className="rounded-full bg-gray-100 px-2 py-0.5 dark:bg-gray-800">
+                                  <span key={p.id} className="rounded-full bg-gray-100 px-2 py-0.5 dark:bg-midnight-800">
                                     {p.shirt_number ? `#${p.shirt_number} ` : ''}{p.player_name}
                                   </span>
                                 ))}

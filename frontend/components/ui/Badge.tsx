@@ -34,7 +34,7 @@ const STATUS_CONFIG: Record<StatusTipo, { label: string; classes: string; pulsan
   },
   FINALIZADO: {
     label: 'FINALIZADO',
-    classes: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+    classes: 'bg-gray-100 text-gray-600 dark:bg-midnight-800 dark:text-slate-400',
   },
   AGENDADO: {
     label: 'AGENDADO',
@@ -54,7 +54,7 @@ const STATUS_CONFIG: Record<StatusTipo, { label: string; classes: string; pulsan
   },
   OUTRO: {
     label: 'OUTRO',
-    classes: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+    classes: 'bg-gray-100 text-gray-600 dark:bg-midnight-800 dark:text-slate-400',
   },
 }
 

@@ -44,11 +44,11 @@ export function BottomSheet({ aberto, onFechar, titulo, children, maxAltura = '8
         onTouchEnd={onTouchEnd}
         className={cn(
           'absolute bottom-0 left-1/2 w-full max-w-md -translate-x-1/2',
-          'rounded-t-3xl bg-white shadow-2xl dark:bg-gray-900 animate-sheet-up'
+          'rounded-t-3xl bg-white shadow-2xl dark:bg-midnight-850 animate-sheet-up'
         )}
         style={{ maxHeight: maxAltura, paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-gray-300 dark:bg-gray-700" aria-hidden="true" />
+        <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-gray-300 dark:bg-midnight-700" aria-hidden="true" />
         {titulo && <h2 className="px-5 pt-3 text-lg font-bold">{titulo}</h2>}
         <div className="overflow-y-auto px-5 pb-6 pt-3">{children}</div>
       </div>

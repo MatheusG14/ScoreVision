@@ -36,46 +36,48 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-gray-900/95 dark:supports-[backdrop-filter]:bg-gray-900/60">
+    <header className="sticky top-0 z-50 w-full border-b border-black/[0.06] bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:border-white/10 dark:bg-midnight-900/85 dark:supports-[backdrop-filter]:bg-midnight-900/70">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center" aria-label="ScoreVision — página inicial">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo.svg"
-              alt="ScoreVision Logo"
-              className="h-8 w-8"
+              src={theme === 'dark' ? '/scorevision-horizontal-escura.svg' : '/scorevision-horizontal-clara.svg'}
+              alt="ScoreVision"
+              className="h-9 w-auto"
             />
-            <span className="hidden font-bold text-xl sm:inline-block">
-              ScoreVision
-            </span>
           </Link>
 
           {/* Botões de Ação */}
           <div className="flex items-center space-x-2 ml-auto">
             <Link
               href="/login"
-              className="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-primary-600 hover:bg-primary-50 dark:hover:bg-gray-800 transition-colors"
+              className="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-primary-600 hover:bg-primary-50 dark:text-primary-300 dark:hover:bg-white/5 transition-colors"
             >
               Entrar
             </Link>
             {/* Botão de Controle de Som (Autoplay Policy) */}
             <button
               onClick={toggleSound}
-              className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 soundEnabled
-                  ? 'border-green-500 text-green-600 bg-green-50 dark:bg-green-950/30'
-                  : 'border-gray-300 text-gray-500 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800'
+                  ? 'border-emerald-500/40 text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 dark:text-emerald-400'
+                  : 'border-gray-300 text-gray-500 hover:bg-gray-100 dark:border-white/10 dark:text-slate-400 dark:hover:bg-white/5'
               }`}
               title={soundEnabled ? 'Sons ativados' : 'Ativar sons (política de autoplay)'}
             >
-              <span>{soundEnabled ? '🔔 Sons On' : '🔕 Ativar Sons'}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                {!soundEnabled && <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />}
+              </svg>
+              <span className="hidden sm:inline">{soundEnabled ? 'Sons on' : 'Sons'}</span>
             </button>
 
             {/* Botão de Busca */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
               aria-label="Buscar"
             >
               <svg
@@ -96,7 +98,7 @@ export default function Header() {
             {/* Botão de Tema */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
               aria-label="Alternar tema"
             >
               {theme === 'light' ? (
@@ -134,19 +136,19 @@ export default function Header() {
 
         {/* Barra de Busca Expansível */}
         {searchOpen && (
-          <form onSubmit={handleSearchSubmit} className="py-3 border-t dark:border-gray-800">
+          <form onSubmit={handleSearchSubmit} className="py-3 border-t border-black/[0.06] dark:border-white/10">
             <div className="flex gap-2">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar times, jogadores ou campeonatos..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-800"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
                 autoFocus
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors"
+                className="px-4 py-2 bg-primary-500 text-midnight-950 text-sm font-semibold rounded-lg hover:bg-primary-400 transition-colors"
               >
                 Buscar
               </button>

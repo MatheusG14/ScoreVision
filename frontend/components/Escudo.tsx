@@ -80,6 +80,16 @@ function montarCandidatos(
   return lista
 }
 
+/** Luminância relativa de uma cor hex (#rgb ou #rrggbb) — 0 (preto) a 1 (branco) */
+function luminancia(hex: string): number {
+  const h = hex.replace('#', '')
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+  const n = parseInt(full, 16)
+  if (Number.isNaN(n)) return 0.5
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+}
+
 /** Escudo genérico: iniciais sobre círculo com as cores do clube */
 function EscudoFallback({ nome, sigla, tamanho = 32, className }: EscudoProps & { nome: string }) {
   const clube = resolverClube(nome, sigla)
@@ -87,6 +97,16 @@ function EscudoFallback({ nome, sigla, tamanho = 32, className }: EscudoProps & 
   const secundaria = clube?.cores.secundaria ?? '#94a3b8'
   const texto = clube?.sigla ?? iniciais(nome)
   const fonte = Math.max(8, Math.round(tamanho * 0.38))
+
+  // Clubes de escudo claro (ex.: São Paulo, Santos): círculo branco some no tema
+  // claro — invertemos para selo com aro na cor secundária e texto legível.
+  const clara = luminancia(primaria) > 0.82
+  const fill = clara ? '#ffffff' : primaria
+  const aro = clara ? secundaria : secundaria
+  const corTexto = clara
+    ? (luminancia(secundaria) > 0.55 ? '#0f172a' : secundaria)
+    : '#ffffff'
+  const strokeW = clara ? 4 : 2
 
   return (
     <svg
@@ -98,8 +118,8 @@ function EscudoFallback({ nome, sigla, tamanho = 32, className }: EscudoProps & 
       className={className}
       style={{ display: 'inline-block', flexShrink: 0 }}
     >
-      <circle cx="24" cy="24" r="23" fill={primaria} stroke={secundaria} strokeWidth="2" />
-      <circle cx="24" cy="24" r="19" fill="none" stroke={secundaria} strokeWidth="1" opacity="0.6" />
+      <circle cx="24" cy="24" r="23" fill={fill} stroke={aro} strokeWidth={strokeW} />
+      {!clara && <circle cx="24" cy="24" r="19" fill="none" stroke={secundaria} strokeWidth="1" opacity="0.6" />}
       <text
         x="24"
         y="24"
@@ -107,8 +127,9 @@ function EscudoFallback({ nome, sigla, tamanho = 32, className }: EscudoProps & 
         dominantBaseline="central"
         fontSize={fonte}
         fontWeight="700"
-        fill="#ffffff"
+        fill={corTexto}
         fontFamily="system-ui, sans-serif"
+        style={{ paintOrder: 'stroke', stroke: clara ? 'none' : 'rgba(0,0,0,0.15)', strokeWidth: 0.6 }}
       >
         {texto}
       </text>
@@ -204,7 +225,10 @@ export default function Escudo({
     }
   }
 
-  const usarFundoClaro = fundoClaro ?? info?.fundoClaro ?? false
+  // Escudos de clubes de cores claras (ex.: São Paulo, Santos) ganham fundo
+  // claro automático para não sumirem sobre o tema escuro.
+  const usarFundoClaro =
+    fundoClaro ?? info?.fundoClaro ?? (clube ? luminancia(clube.cores.primaria) > 0.82 : false)
 
   return (
     <span

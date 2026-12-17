@@ -68,7 +68,7 @@ function SeletorDatas({ valor, onChange }: { valor: string; onChange: (d: string
           'shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition-colors',
           valor === hoje
             ? 'bg-primary-600 text-white'
-            : 'bg-white text-gray-700 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800'
+            : 'bg-white text-gray-700 hover:bg-gray-100 dark:bg-midnight-850 dark:text-slate-300 dark:hover:bg-midnight-800'
         )}
       >
         Hoje
@@ -86,7 +86,7 @@ function SeletorDatas({ valor, onChange }: { valor: string; onChange: (d: string
                 'flex w-14 shrink-0 flex-col items-center rounded-lg border px-1 py-1.5 text-center transition-all',
                 selecionada
                   ? 'border-primary-600 bg-primary-600 text-white'
-                  : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
+                  : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 dark:border-white/10 dark:bg-midnight-850 dark:text-slate-300'
               )}
             >
               <span className={cn('text-[10px] uppercase', selecionada ? 'text-primary-100' : 'text-gray-400')}>
@@ -103,7 +103,7 @@ function SeletorDatas({ valor, onChange }: { valor: string; onChange: (d: string
         type="date"
         value={valor}
         onChange={(e) => e.target.value && onChange(e.target.value)}
-        className="hidden shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs dark:border-gray-700 dark:bg-gray-900 dark:text-white sm:block"
+        className="hidden shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs dark:border-white/10 dark:bg-midnight-850 dark:text-white sm:block"
         aria-label="Escolher data"
       />
     </div>
@@ -241,13 +241,13 @@ function PartidasContent() {
   }, [matches, leagues])
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <main className="container mx-auto px-4 py-4">
         {/* Cabeçalho */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">Partidas</h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-gray-500 dark:text-slate-400">
               {data === getTodayDate() ? 'Jogos de hoje' : new Date(`${data}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}
             </p>
           </div>
@@ -258,10 +258,10 @@ function PartidasContent() {
               </span>
             )}
             {liveCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700 dark:bg-red-950/60 dark:text-red-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-signal/10 px-3 py-1 text-xs font-bold text-signal-deep dark:bg-signal/15 dark:text-signal-soft">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
                 </span>
                 {liveCount} ao vivo
               </span>
@@ -313,7 +313,7 @@ function PartidasContent() {
 
         {/* Lista */}
         {loading ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 6 }).map((_, i) => (
               <MatchCardSkeleton key={i} />
             ))}
@@ -340,12 +340,12 @@ function PartidasContent() {
                       loading="lazy"
                     />
                   )}
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                     {ligaNome}
                   </h2>
                   <span className="text-xs text-gray-400">({grupo.jogos.length})</span>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {grupo.jogos.map((match) => (
                     <MatchCard key={match.id} match={match} showLeague={false} />
                   ))}
@@ -363,7 +363,7 @@ export default function PartidasPage() {
   return (
     <Suspense
       fallback={
-        <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <MatchCardSkeleton key={i} />
           ))}

@@ -36,7 +36,7 @@ export function NavTabs() {
                 'flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
                 ativa
                   ? 'bg-primary-50 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200'
+                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-slate-400 dark:hover:bg-midnight-800 dark:hover:text-slate-200'
               )}
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -51,7 +51,7 @@ export function NavTabs() {
       {/* Mobile: barra fixa inferior */}
       <nav
         aria-label="Navegação principal"
-        className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur dark:border-gray-800 dark:bg-gray-900/95 md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white/95 backdrop-blur dark:border-white/10 dark:bg-midnight-850/95 md:hidden"
       >
         <div className="flex items-stretch justify-around">
           {ABAS.map((aba) => {
@@ -65,7 +65,7 @@ export function NavTabs() {
                   'flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition-colors',
                   ativa
                     ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-gray-500 dark:text-gray-400'
+                    : 'text-gray-500 dark:text-slate-400'
                 )}
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

@@ -40,7 +40,7 @@ export default function SearchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-midnight-950">
       <div className="container mx-auto px-4 py-6">
         <h1 className="mb-6 text-2xl font-bold">Buscar</h1>
 
@@ -51,7 +51,7 @@ export default function SearchPage() {
             value={query}
             onChange={handleSearch}
             placeholder="Buscar times, jogadores ou campeonatos..."
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-800"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-midnight-800"
             autoFocus
           />
         </div>
@@ -76,13 +76,13 @@ export default function SearchPage() {
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-sm text-gray-600 dark:text-slate-400">
               Digite pelo menos 2 caracteres para buscar
             </p>
           </div>
         ) : results.teams.length === 0 && results.players.length === 0 && results.leagues.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-gray-600 dark:text-slate-400">
               Nenhum resultado encontrado para "{query}"
             </p>
           </div>
@@ -92,12 +92,12 @@ export default function SearchPage() {
             {results.teams.length > 0 && (
               <div>
                 <h2 className="mb-3 text-lg font-semibold">Times</h2>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {results.teams.map((team) => (
                     <Link
                       key={team.id}
                       href={`/team/${team.id}`}
-                      className="flex items-center space-x-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900"
+                      className="flex items-center space-x-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-white/10 dark:bg-midnight-850"
                     >
                       <Escudo
                         nome={team.name_pt || team.name}
@@ -117,12 +117,12 @@ export default function SearchPage() {
             {results.players.length > 0 && (
               <div>
                 <h2 className="mb-3 text-lg font-semibold">Jogadores</h2>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {results.players.map((player) => (
                     <Link
                       key={player.id}
                       href={`/player/${player.id}`}
-                      className="flex items-center space-x-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900"
+                      className="flex items-center space-x-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-white/10 dark:bg-midnight-850"
                     >
                       {player.photo_url && (
                         <Image
@@ -136,7 +136,7 @@ export default function SearchPage() {
                       <div>
                         <span className="font-medium">{player.name}</span>
                         {player.position && (
-                          <span className="ml-2 text-xs text-gray-600 dark:text-gray-400">
+                          <span className="ml-2 text-xs text-gray-600 dark:text-slate-400">
                             {player.position}
                           </span>
                         )}
@@ -151,12 +151,12 @@ export default function SearchPage() {
             {results.leagues.length > 0 && (
               <div>
                 <h2 className="mb-3 text-lg font-semibold">Campeonatos</h2>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {results.leagues.map((league) => (
                     <Link
                       key={league.id}
                       href={`/league/${league.id}`}
-                      className="flex items-center space-x-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900"
+                      className="flex items-center space-x-3 rounded-lg border bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-white/10 dark:bg-midnight-850"
                     >
                       {league.logo_url && (
                         <Image

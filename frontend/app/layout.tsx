@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0ea5e9',
+  themeColor: '#060B16',
 }
 
 export default function RootLayout({
@@ -46,7 +46,7 @@ export default function RootLayout({
         <ThemeProvider>
           <AuthProvider>
           <Header />
-          <div className="pb-24 md:pb-20">{children}</div>
+          <div className="pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-[calc(6rem+env(safe-area-inset-bottom))]">{children}</div>
           <BottomNav />
           <Onboarding />
           </AuthProvider>

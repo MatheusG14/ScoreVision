@@ -10,7 +10,7 @@ export function Skeleton({ className }: SkeletonProps) {
     <div
       aria-hidden="true"
       className={cn(
-        'animate-pulse rounded-md bg-gray-200 dark:bg-gray-800',
+        'animate-pulse rounded-lg bg-slate-200 dark:bg-midnight-800',
         className
       )}
     />
@@ -20,7 +20,7 @@ export function Skeleton({ className }: SkeletonProps) {
 /** Skeleton de card de jogo (lista de partidas) */
 export function MatchCardSkeleton() {
   return (
-    <div className="rounded-lg border bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+    <div className="rounded-lg border bg-white p-4 dark:border-white/10 dark:bg-midnight-850">
       <Skeleton className="mb-3 h-3 w-24" />
       <div className="mb-3 flex justify-between">
         <Skeleton className="h-4 w-16" />
@@ -44,7 +44,7 @@ export function MatchCardSkeleton() {
 /** Skeleton de linha de classificação */
 export function TableRowSkeleton({ cols = 10 }: { cols?: number }) {
   return (
-    <tr className="border-b border-gray-100 dark:border-gray-800">
+    <tr className="border-b border-gray-100 dark:border-white/10">
       {Array.from({ length: cols }).map((_, i) => (
         <td key={i} className="px-3 py-2.5">
           <Skeleton className="mx-auto h-4 w-8" />

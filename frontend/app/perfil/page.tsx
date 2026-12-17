@@ -86,23 +86,23 @@ export default function PaginaPerfil() {
         <div>
           <label className="text-xs font-semibold text-gray-500">Nome</label>
           <input value={nome} onChange={(e) => setNome(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800" />
+            className="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-800" />
         </div>
         <div>
           <label className="text-xs font-semibold text-gray-500">Time do coração</label>
           <input value={timeCoracao} onChange={(e) => setTimeCoracao(e.target.value)} placeholder="Ex.: Flamengo"
-            className="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800" />
+            className="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-800" />
         </div>
         {msg && <p className="text-sm text-green-600">{msg}</p>}
         {erro && <p className="text-sm text-red-600" role="alert">{erro}</p>}
         <button onClick={salvar} className="w-full rounded-xl bg-primary-600 py-2.5 text-sm font-semibold text-white hover:bg-primary-700">Salvar</button>
         <button onClick={() => migrarFavoritosParaNuvem(lerFavoritosLocais()).then(() => setMsg('Favoritos enviados para a nuvem.'))}
-          className="w-full rounded-xl border border-gray-300 py-2 text-xs font-medium dark:border-gray-700">
+          className="w-full rounded-xl border border-gray-300 py-2 text-xs font-medium dark:border-white/10">
           Sincronizar favoritos com a nuvem
         </button>
       </div>
 
-      <div className="mt-8 border-t border-gray-200 pt-4 dark:border-gray-700">
+      <div className="mt-8 border-t border-gray-200 pt-4 dark:border-white/10">
         {!confirmandoExclusao ? (
           <button onClick={() => setConfirmandoExclusao(true)} className="text-xs font-medium text-red-600 hover:underline">
             Excluir minha conta e dados (LGPD)
@@ -113,21 +113,21 @@ export default function PaginaPerfil() {
             {!user.isAnonymous && (
               <input type="password" value={senhaExclusao} onChange={(e) => setSenhaExclusao(e.target.value)}
                 placeholder="Senha atual (obrigatória)"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800" />
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-800" />
             )}
             <div className="flex gap-2">
               <button onClick={excluir} className="flex-1 rounded-lg bg-red-600 py-2 text-xs font-semibold text-white">Confirmar exclusão</button>
-              <button onClick={() => setConfirmandoExclusao(false)} className="flex-1 rounded-lg border border-gray-300 py-2 text-xs dark:border-gray-700">Cancelar</button>
+              <button onClick={() => setConfirmandoExclusao(false)} className="flex-1 rounded-lg border border-gray-300 py-2 text-xs dark:border-white/10">Cancelar</button>
             </div>
           </div>
         )}
         <button onClick={async () => {
           const r = await pedirPermissaoENotificar()
           setMsg(r === 'ok' ? 'Notificações ativadas!' : r === 'negado' ? 'Notificações bloqueadas no navegador.' : 'Notificações indisponíveis.')
-        }} className="w-full rounded-xl border border-gray-300 py-2 text-xs font-medium dark:border-gray-700">
+        }} className="w-full rounded-xl border border-gray-300 py-2 text-xs font-medium dark:border-white/10">
           Ativar notificações push
         </button>
-        <button onClick={() => sair().then(() => router.push('/'))} className="mt-3 w-full rounded-xl border border-gray-300 py-2.5 text-sm font-medium dark:border-gray-700">
+        <button onClick={() => sair().then(() => router.push('/'))} className="mt-3 w-full rounded-xl border border-gray-300 py-2.5 text-sm font-medium dark:border-white/10">
           Sair da conta
         </button>
       </div>
