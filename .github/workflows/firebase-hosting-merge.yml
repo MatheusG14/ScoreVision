@@ -1,5 +1,5 @@
 # Deploy para Firebase Hosting quando houver push na branch main
-# Requer o secret FIREBASE_TOKEN no repositório (gerado com `firebase login:ci`)
+# Requer o secret FIREBASE_SERVICE_ACCOUNT_SCOREVISION26 no repositório
 name: Deploy para Firebase Hosting (merge)
 
 on:
@@ -32,6 +32,6 @@ jobs:
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseToken: ${{ secrets.FIREBASE_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SCOREVISION26 }}
           projectId: scorevision26
           channelId: live

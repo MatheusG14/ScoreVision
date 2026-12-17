@@ -1,5 +1,5 @@
 # Cria um canal de preview do Firebase Hosting para cada Pull Request
-# Requer o secret FIREBASE_TOKEN no repositório (gerado com `firebase login:ci`)
+# Requer o secret FIREBASE_SERVICE_ACCOUNT_SCOREVISION26 no repositório
 name: Preview no Firebase Hosting (pull request)
 
 on:
@@ -37,7 +37,7 @@ jobs:
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseToken: ${{ secrets.FIREBASE_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SCOREVISION26 }}
           projectId: scorevision26
           channelId: pr-${{ github.event.pull_request.number }}
 
