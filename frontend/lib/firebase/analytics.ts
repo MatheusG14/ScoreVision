@@ -1,4 +1,5 @@
 // Analytics: eventos úteis sem dados pessoais sensíveis
+import './self-shim'
 import { getFirebaseAnalytics } from './client'
 import { logEvent, type Analytics } from 'firebase/analytics'
 

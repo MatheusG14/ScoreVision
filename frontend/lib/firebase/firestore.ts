@@ -6,6 +6,7 @@
 // de futebol — escrita é exclusiva das Functions.
 // ============================================
 
+import './self-shim'
 import {
   doc, getDoc, setDoc, collection, deleteDoc,
   query, where, orderBy, limit, startAfter, onSnapshot, serverTimestamp,

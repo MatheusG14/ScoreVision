@@ -42,10 +42,9 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
             <img
-              src="/logo.png"
+              src="/logo.svg"
               alt="ScoreVision Logo"
-              className="h-8 w-auto"
-              style={{ objectFit: 'contain' }}
+              className="h-8 w-8"
             />
             <span className="hidden font-bold text-xl sm:inline-block">
               ScoreVision

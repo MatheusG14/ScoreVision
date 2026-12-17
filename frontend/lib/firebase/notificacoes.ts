@@ -4,6 +4,7 @@
 // token em usuarios/{uid}/dispositivos.
 // ============================================
 
+import './self-shim'
 import { getToken, onMessage, type MessagePayload } from 'firebase/messaging'
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
 import { getFirebaseMessaging, firebaseConfigurado, getFirebaseDb } from './client'

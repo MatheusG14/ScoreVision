@@ -6,6 +6,7 @@
 // segredo — a segurança vem das Security Rules).
 // ============================================
 
+import './self-shim'
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app'
 import { getAuth, connectAuthEmulator, type Auth } from 'firebase/auth'
 import {

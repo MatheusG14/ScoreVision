@@ -1,6 +1,7 @@
 {
   "projects": {
-    "dev": "scorevision-dev",
-    "prod": "scorevision-prod"
+    "default": "scorevision26",
+    "dev": "scorevision26",
+    "prod": "scorevision26"
   }
 }

@@ -4,6 +4,7 @@
 // exclusão de conta com reautenticação (LGPD).
 // ============================================
 
+import './self-shim'
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,

@@ -7,8 +7,9 @@
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js')
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js')
 
-// Busca a config pública em runtime (envs do build não existem no SW)
-fetch('/api/firebase-config')
+// Busca a config pública em runtime (arquivo estático gerado no build —
+// API routes não existem em export estático para Firebase Hosting)
+fetch('/firebase-config.json')
   .then((r) => r.json())
   .then((config) => {
     if (!config.apiKey) return

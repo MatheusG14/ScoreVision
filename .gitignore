@@ -55,6 +55,9 @@ uploads/
 # Vercel / deploy local
 .vercel
 
+# Gerado no build (scripts/write-firebase-config.js)
+frontend/public/firebase-config.json
+
 # Misc
 .pnp
 .pnp.js
