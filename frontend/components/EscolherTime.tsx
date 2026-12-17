@@ -88,7 +88,7 @@ export function EscolherTime({ aberto, onFechar, onEscolher, titulo = 'Escolha s
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por nome ou apelido…"
             autoFocus
-            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-paper px-4 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-paper px-4 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
           />
         </div>
 

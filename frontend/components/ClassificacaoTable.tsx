@@ -114,12 +114,15 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
     )
   }
 
-  const th = (col: Coluna, label: string, align: 'left' | 'center' = 'center') => (
+  // grudenta: 'primeira' fixa a coluna à esquerda; 'segunda' fixa após a primeira (40px)
+  const th = (col: Coluna, label: string, align: 'left' | 'center' = 'center', grudenta: '' | 'primeira' | 'segunda' = '') => (
     <th
       onClick={() => clicarColuna(col)}
       className={cn(
-        'cursor-pointer select-none px-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200',
-        align === 'center' ? 'text-center' : 'text-left'
+        'cursor-pointer select-none px-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted hover:text-ink dark:text-slate-400 dark:hover:text-slate-200',
+        align === 'center' ? 'text-center' : 'text-left',
+        grudenta === 'primeira' && 'sticky left-0 z-10 w-10 bg-white dark:bg-midnight-850',
+        grudenta === 'segunda' && 'sticky left-10 z-10 bg-white dark:bg-midnight-850'
       )}
     >
       {label}
@@ -159,8 +162,8 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-line dark:border-white/10">
-              {th('posicao', '#', 'center')}
-              {th('time', 'Clube', 'left')}
+              {th('posicao', '#', 'center', 'primeira')}
+              {th('time', 'Clube', 'left', 'segunda')}
               {!compact && th('j', 'J')}
               {!compact && th('v', 'V')}
               {!compact && th('e', 'E')}
@@ -185,7 +188,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                     favorito && 'bg-primary-50/60 dark:bg-primary-950/20'
                   )}
                 >
-                  <td className="px-2 py-2.5 text-center">
+                  <td className="sticky left-0 z-10 w-10 bg-white px-2 py-2.5 text-center dark:bg-midnight-850">
                     <span
                       className={cn(
                         'inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold',
@@ -201,7 +204,7 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                       {s.position}
                     </span>
                   </td>
-                  <td className="px-2 py-2.5">
+                  <td className="sticky left-10 z-10 bg-white px-2 py-2.5 dark:bg-midnight-850">
                     <span className="flex items-center gap-2">
                       <Escudo nome={s.team_name} sigla={s.team_code} logo={s.team_logo} tamanho={20} className="h-5 w-5" />
                       <span className={cn('font-medium', favorito && 'text-brand-deep dark:text-primary-300')}>

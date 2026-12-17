@@ -32,7 +32,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#060B16',
+  // Sem maximum-scale/user-scalable=no: preserva o zoom de acessibilidade
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0B2A4A' },
+    { color: '#F8FAFC' },
+  ],
 }
 
 export default function RootLayout({

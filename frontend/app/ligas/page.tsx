@@ -70,7 +70,7 @@ export default function LigasPage() {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar liga ou país..."
-              className="w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-850 dark:text-white"
+              className="w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-white/10 dark:bg-midnight-850 dark:text-white"
               aria-label="Buscar ligas"
             />
             <Chip active={somenteFavs} onClick={() => setSomenteFavs(!somenteFavs)}>

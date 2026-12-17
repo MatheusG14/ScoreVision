@@ -36,7 +36,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-line bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:border-white/10 dark:bg-midnight-900/85 dark:supports-[backdrop-filter]:bg-midnight-900/70">
+    <header className="sticky top-0 z-50 w-full border-b border-line bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:border-white/10 dark:bg-midnight-900/85 dark:supports-[backdrop-filter]:bg-midnight-900/70" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
@@ -68,7 +68,7 @@ export default function Header() {
             {/* Botão de Controle de Som (Autoplay Policy) */}
             <button
               onClick={toggleSound}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+              className={`flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
                 soundEnabled
                   ? 'border-emerald-500/40 text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 dark:text-emerald-400'
                   : 'border-slate-300 text-muted hover:bg-gray-100 dark:border-white/10 dark:text-slate-400 dark:hover:bg-white/5'
@@ -85,7 +85,7 @@ export default function Header() {
             {/* Botão de Busca */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="p-2 rounded-lg text-muted hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
               aria-label="Buscar"
             >
               <svg
@@ -106,7 +106,7 @@ export default function Header() {
             {/* Botão de Tema */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-muted hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200 transition-colors"
               aria-label="Alternar tema"
             >
               {theme === 'light' ? (
@@ -151,7 +151,7 @@ export default function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar times, jogadores ou campeonatos..."
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-white"
                 autoFocus
               />
               <button

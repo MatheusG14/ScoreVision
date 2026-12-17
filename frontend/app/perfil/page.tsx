@@ -86,12 +86,12 @@ export default function PaginaPerfil() {
         <div>
           <label className="text-xs font-semibold text-muted">Nome</label>
           <input value={nome} onChange={(e) => setNome(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-800" />
+            className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm dark:border-white/10 dark:bg-midnight-800" />
         </div>
         <div>
           <label className="text-xs font-semibold text-muted">Time do coração</label>
           <input value={timeCoracao} onChange={(e) => setTimeCoracao(e.target.value)} placeholder="Ex.: Flamengo"
-            className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-800" />
+            className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm dark:border-white/10 dark:bg-midnight-800" />
         </div>
         {msg && <p className="text-sm text-green-600">{msg}</p>}
         {erro && <p className="text-sm text-red-600" role="alert">{erro}</p>}
@@ -113,7 +113,7 @@ export default function PaginaPerfil() {
             {!user.isAnonymous && (
               <input type="password" value={senhaExclusao} onChange={(e) => setSenhaExclusao(e.target.value)}
                 placeholder="Senha atual (obrigatória)"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-white/10 dark:bg-midnight-800" />
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm dark:border-white/10 dark:bg-midnight-800" />
             )}
             <div className="flex gap-2">
               <button onClick={excluir} className="flex-1 rounded-lg bg-red-600 py-2 text-xs font-semibold text-white">Confirmar exclusão</button>

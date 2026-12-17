@@ -62,7 +62,7 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    'w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500'
+    'w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-base sm:text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/25 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500'
 
   if (!firebaseConfigurado) {
     return (

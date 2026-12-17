@@ -13,7 +13,7 @@ const ITENS = [
     href: '/partidas',
     label: 'Partidas',
     icone: (ativo: boolean) => (
-      <svg viewBox="0 0 24 24" fill={ativo ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={ativo ? 0 : 1.8} className="h-6 w-6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={ativo ? 2 : 1.8} className="h-6 w-6">
         <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
       </svg>
     ),
@@ -22,7 +22,7 @@ const ITENS = [
     href: '/classificacoes',
     label: 'Classificação',
     icone: (ativo: boolean) => (
-      <svg viewBox="0 0 24 24" fill={ativo ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={ativo ? 0 : 1.8} className="h-6 w-6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={ativo ? 2 : 1.8} className="h-6 w-6">
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
       </svg>
     ),
@@ -44,7 +44,7 @@ const ITENS = [
     href: '/times',
     label: 'Times',
     icone: (ativo: boolean) => (
-      <svg viewBox="0 0 24 24" fill={ativo ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={ativo ? 0 : 1.8} className="h-6 w-6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={ativo ? 2 : 1.8} className="h-6 w-6">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     ),
@@ -68,11 +68,15 @@ function isAtiva(pathname: string, href: string): boolean {
 export function BottomNav() {
   const pathname = usePathname()
   const router = useRouter()
-  const [visivel, setVisivel] = useState(true)
+  const [compacto, setCompacto] = useState(false)
+  const [tecladoAberto, setTecladoAberto] = useState(false)
   const [maisAberto, setMaisAberto] = useState(false)
   const [aoVivo, setAoVivo] = useState(0)
   const [reducedMotion, setReducedMotion] = useState(false)
   const ultimoY = useRef(0)
+  const pillRef = useRef<HTMLDivElement>(null)
+  const botoesRef = useRef(new Map<string, HTMLElement>())
+  const [bolha, setBolha] = useState({ x: 0, y: 0, w: 0, h: 0, pronto: false })
 
   // "Reduzir movimento": usa o símbolo estático no botão IA
   useEffect(() => {
@@ -92,19 +96,57 @@ export function BottomNav() {
   }, [])
   usePolling(contar, 30000, [])
 
-  // Esconde ao rolar p/ baixo, mostra ao subir
+  // Encolhe ao rolar p/ baixo, volta ao rolar p/ cima (ou topo)
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
       const delta = y - ultimoY.current
-      if (y < 80) setVisivel(true)
-      else if (delta > 8) setVisivel(false)
-      else if (delta < -8) setVisivel(true)
+      if (y < 80) setCompacto(false)
+      else if (delta > 8) setCompacto(true)
+      else if (delta < -8) setCompacto(false)
       ultimoY.current = y
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [ultimoY])
+
+  // Esconde a barra quando o teclado virtual abre (visualViewport encolhe)
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const onResize = () => {
+      // Teclado ocupa >25% da altura visível → considera aberto
+      setTecladoAberto(window.innerHeight - vv.height > 120)
+    }
+    vv.addEventListener('resize', onResize)
+    return () => vv.removeEventListener('resize', onResize)
+  }, [])
+
+  // Bolha de vidro: mede o item ativo e desliza até ele
+  useEffect(() => {
+    const medir = () => {
+      const pill = pillRef.current
+      if (!pill) return
+      const ativo = maisAberto
+        ? 'mais'
+        : ['/partidas', '/classificacoes', '/times'].find((h) => isAtiva(pathname, h))
+      const el = ativo ? botoesRef.current.get(ativo) : undefined
+      if (!el) {
+        setBolha((b) => (b.pronto ? { ...b, w: 0, h: 0, pronto: false } : b))
+        return
+      }
+      setBolha({
+        x: el.offsetLeft,
+        y: el.offsetTop,
+        w: el.offsetWidth,
+        h: el.offsetHeight,
+        pronto: true,
+      })
+    }
+    medir()
+    window.addEventListener('resize', medir)
+    return () => window.removeEventListener('resize', medir)
+  }, [pathname, maisAberto])
 
   const tocar = (href: string, ativa: boolean) => {
     if (navigator.vibrate) navigator.vibrate(10)
@@ -118,9 +160,14 @@ export function BottomNav() {
 
   const itemClass = (ativa: boolean) =>
     cn(
-      'relative flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 transition-all duration-200',
-      ativa && 'bg-primary-500/10 text-brand-deep dark:bg-primary-400/10 dark:text-primary-300'
+      'nav-botao relative flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 transition-colors duration-200',
+      ativa ? 'text-brand-deep dark:text-primary-300' : 'text-muted dark:text-slate-400'
     )
+
+  const refBotao = (chave: string) => (el: HTMLElement | null) => {
+    if (el) botoesRef.current.set(chave, el)
+    else botoesRef.current.delete(chave)
+  }
 
   return (
     <>
@@ -128,23 +175,47 @@ export function BottomNav() {
         role="navigation"
         aria-label="Navegação principal"
         className={cn(
-          'fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 transition-transform duration-300',
-          visivel ? 'translate-y-0' : 'translate-y-24 pointer-events-none'
+          'fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 transition-all duration-300 ease-out',
+          compacto && 'scale-[0.9] translate-y-3 opacity-90'
         )}
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="flex items-end justify-around rounded-[26px] border border-white/30 bg-white/75 px-2 py-2 shadow-xl shadow-black/5 backdrop-blur-2xl dark:border-white/10 dark:bg-midnight-900/70 dark:shadow-black/30">
+        <div
+          ref={pillRef}
+          className={cn(
+            'sv-glass relative flex items-end justify-around rounded-[26px] px-2 py-2 transition-all duration-300 ease-out',
+            tecladoAberto && 'pointer-events-none translate-y-24 opacity-0'
+          )}
+        >
+          {/* Bolha de vidro do item ativo */}
+          {bolha.pronto && bolha.w > 0 && (
+            <span
+              aria-hidden="true"
+              className="sv-nav-bolha pointer-events-none absolute rounded-full"
+              style={{
+                left: 0,
+                top: 0,
+                width: bolha.w,
+                height: bolha.h,
+                transform: `translate(${bolha.x}px, ${bolha.y}px)`,
+                transition: reducedMotion
+                  ? 'none'
+                  : 'transform 280ms cubic-bezier(0.3, 1.3, 0.4, 1), width 280ms cubic-bezier(0.3, 1.3, 0.4, 1), height 280ms cubic-bezier(0.3, 1.3, 0.4, 1)',
+              }}
+            />
+          )}
           {ITENS.slice(0, 2).map((item) => {
             const ativa = isAtiva(pathname, item.href)
             return (
               <button
                 key={item.href}
+                ref={refBotao(item.href)}
                 onClick={() => tocar(item.href, ativa)}
                 aria-label={item.label}
                 aria-current={ativa ? 'page' : undefined}
-                className={cn(itemClass(ativa), 'text-muted dark:text-slate-400')}
+                className={itemClass(ativa)}
               >
-                {item.icone(ativa)}
+                <span className="nav-icone">{item.icone(ativa)}</span>
                 <span className={cn('text-[10px] font-semibold', ativa && 'font-bold')}>{item.label}</span>
                 {item.href === '/partidas' && aoVivo > 0 && (
                   <span className="absolute right-2 top-1 flex h-2 w-2">
@@ -189,12 +260,13 @@ export function BottomNav() {
             return (
               <button
                 key={item.href}
+                ref={refBotao(item.href)}
                 onClick={() => tocar(item.href, ativa)}
                 aria-label={item.label}
                 aria-current={ativa ? 'page' : undefined}
-                className={cn(itemClass(ativa), 'text-muted dark:text-slate-400')}
+                className={itemClass(ativa)}
               >
-                {item.icone(ativa)}
+                <span className="nav-icone">{item.icone(ativa)}</span>
                 <span className={cn('text-[10px] font-semibold', ativa && 'font-bold')}>{item.label}</span>
               </button>
             )
@@ -202,14 +274,17 @@ export function BottomNav() {
 
           {/* Mais */}
           <button
+            ref={refBotao('mais')}
             onClick={() => { setMaisAberto(true); navigator.vibrate && navigator.vibrate(10) }}
             aria-label="Mais opções"
             aria-expanded={maisAberto}
-            className={cn(itemClass(maisAberto), 'text-muted dark:text-slate-400')}
+            className={itemClass(maisAberto)}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-6 w-6">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <span className="nav-icone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={maisAberto ? 2 : 1.8} className="h-6 w-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </span>
             <span className="text-[10px] font-semibold">Mais</span>
           </button>
         </div>

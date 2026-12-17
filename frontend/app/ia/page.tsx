@@ -210,7 +210,7 @@ export default function PaginaIA() {
             onChange={(e) => setPergunta(e.target.value)}
             placeholder="Pergunte sobre futebol..."
             aria-label="Pergunte sobre futebol"
-            className="min-w-0 flex-1 bg-transparent px-2 text-sm outline-none"
+            className="min-w-0 flex-1 bg-transparent px-2 text-base sm:text-sm outline-none"
             maxLength={300}
           />
           <button
