@@ -352,9 +352,19 @@ export async function getLeagueById(id: number): Promise<{ league: League }> {
   return fetchAPI<{ league: League }>(`/api/leagues/${id}`);
 }
 
-export async function getLeagueStandings(id: number, season?: number): Promise<{ standings: Standing[] }> {
+export interface StandingsMeta {
+  status?: 'ok' | 'stale' | 'empty' | 'not_started' | 'plan_unavailable' | 'error';
+  season?: number;
+  seasonId?: number;
+  updated_at?: string;
+  source?: 'api' | 'db';
+  message?: string;
+  format?: 'table' | 'knockout' | 'mixed';
+}
+
+export async function getLeagueStandings(id: number, season?: number): Promise<{ standings: Standing[]; meta?: StandingsMeta }> {
   const seasonParam = season ? `?season=${season}` : '';
-  return fetchAPI<{ standings: Standing[] }>(`/api/leagues/${id}/standings${seasonParam}`);
+  return fetchAPI<{ standings: Standing[]; meta?: StandingsMeta }>(`/api/leagues/${id}/standings${seasonParam}`);
 }
 
 export async function getLeagueTopScorers(id: number, season?: number): Promise<{ topScorers: TopScorer[] }> {

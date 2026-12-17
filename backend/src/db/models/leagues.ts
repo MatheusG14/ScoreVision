@@ -97,6 +97,33 @@ export async function getCurrentSeason(leagueId: number): Promise<Season | null>
   return await queryOne<Season>(queryText, [leagueId]);
 }
 
+// Buscar temporada mais recente de um campeonato
+export async function getLatestSeason(leagueId: number): Promise<Season | null> {
+  const queryText = 'SELECT * FROM seasons WHERE league_id = $1 ORDER BY year DESC LIMIT 1';
+  return await queryOne<Season>(queryText, [leagueId]);
+}
+
+// Buscar ou criar temporada de um campeonato (por ano)
+export async function getOrCreateSeason(leagueId: number, year: number): Promise<Season> {
+  const existing = await queryOne<Season>(
+    'SELECT * FROM seasons WHERE league_id = $1 AND year = $2',
+    [leagueId, year]
+  );
+  if (existing) return existing;
+
+  try {
+    return await createSeason({ league_id: leagueId, year, current: true });
+  } catch (err) {
+    // Corrida: outro processo pode ter criado a temporada
+    const again = await queryOne<Season>(
+      'SELECT * FROM seasons WHERE league_id = $1 AND year = $2',
+      [leagueId, year]
+    );
+    if (again) return again;
+    throw err;
+  }
+}
+
 // Criar temporada
 export async function createSeason(season: Partial<Season>): Promise<Season> {
   const queryText = `

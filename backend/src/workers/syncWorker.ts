@@ -19,7 +19,6 @@ import {
   getTeamMatchStatistics,
   createMatchStatistics,
   updateMatchStatistics,
-  upsertStanding,
   upsertTopScorer,
 } from '../db/models/statistics';
 import {
@@ -29,9 +28,12 @@ import {
 } from '../db/models/lineups';
 import {
   getLeagueByApiId,
+  getAllLeagues as getAllDbLeagues,
   createLeague,
   updateLeague,
+  getOrCreateSeason,
 } from '../db/models/leagues';
+import { syncStandingsForApiLeague } from '../services/standingsSync';
 import {
   getTeamByApiId,
   createTeam,
@@ -116,19 +118,21 @@ async function syncLeagues(): Promise<void> {
 
     for (const leagueData of data.response) {
       const existingLeague = await getLeagueByApiId(leagueData.league.id);
+      const seasonYear = leagueData.seasons?.[0]?.year;
 
+      let league;
       if (existingLeague) {
-        await updateLeague(existingLeague.id, {
+        league = await updateLeague(existingLeague.id, {
           name: leagueData.league.name,
           country: leagueData.country.name,
           country_code: leagueData.country.code,
           flag_url: leagueData.country.flag,
           logo_url: leagueData.league.logo,
           type: leagueData.league.type,
-          season: leagueData.seasons?.[0]?.year,
+          season: seasonYear,
         });
       } else {
-        await createLeague({
+        league = await createLeague({
           api_id: leagueData.league.id,
           name: leagueData.league.name,
           country: leagueData.country.name,
@@ -136,8 +140,16 @@ async function syncLeagues(): Promise<void> {
           flag_url: leagueData.country.flag,
           logo_url: leagueData.league.logo,
           type: leagueData.league.type,
-          season: leagueData.seasons?.[0]?.year,
+          season: seasonYear,
         });
+      }
+
+      // Garantir temporada interna e apontar current_season_id
+      if (league && seasonYear) {
+        const seasonRow = await getOrCreateSeason(league.id, seasonYear);
+        if (league.current_season_id !== seasonRow.id) {
+          await updateLeague(league.id, { current_season_id: seasonRow.id });
+        }
       }
     }
 
@@ -672,71 +684,36 @@ async function syncCoach(coachData: any): Promise<void> {
   }
 }
 
-// Sincronizar classificação
-async function syncStandings(leagueId: number, season: number): Promise<void> {
+// Sincronizar classificação — delega ao serviço compartilhado,
+// que resolve os ids internos (league.id / seasons.id) e usa
+// api_id + ano da temporada na API externa.
+async function syncStandings(leagueApiId: number, season: number): Promise<void> {
   try {
-    logger.info({ leagueId, season }, 'Sincronizando classificação...');
-
-    const data = await footballApi.getStandings(leagueId, season);
-
-    if (!data || !data.response) {
-      logger.warn('Nenhum dado de classificação recebido');
-      return;
-    }
-
-    for (const leagueData of data.response) {
-      for (const standingData of leagueData.league.standings[0]) {
-        const team = await getTeamByApiId(standingData.team.id);
-        if (!team) continue;
-
-        const form = standingData.form?.split('').join(' ') || '';
-
-        await upsertStanding({
-          league_id: leagueId,
-          season_id: season,
-          team_id: team.id,
-          position: standingData.rank,
-          played: standingData.all.played,
-          won: standingData.all.win,
-          draw: standingData.all.draw,
-          lost: standingData.all.lose,
-          goals_for: standingData.all.goals.for,
-          goals_against: standingData.all.goals.against,
-          points: standingData.points,
-          form,
-          home_played: standingData.home.played,
-          home_won: standingData.home.win,
-          home_draw: standingData.home.draw,
-          home_lost: standingData.home.lose,
-          home_goals_for: standingData.home.goals.for,
-          home_goals_against: standingData.home.goals.against,
-          away_played: standingData.away.played,
-          away_won: standingData.away.win,
-          away_draw: standingData.away.draw,
-          away_lost: standingData.away.lose,
-          away_goals_for: standingData.away.goals.for,
-          away_goals_against: standingData.away.goals.against,
-        });
-      }
-    }
-
-    logger.info('Classificação sincronizada com sucesso');
+    const count = await syncStandingsForApiLeague(leagueApiId, season);
+    logger.info({ leagueApiId, season, count }, 'Classificação sincronizada');
   } catch (error) {
     logger.error(error, 'Erro ao sincronizar classificação');
   }
 }
 
 // Sincronizar artilheiros
-async function syncTopScorers(leagueId: number, season: number): Promise<void> {
+// leagueApiId = api_id da liga; season = ANO da temporada.
+// Resolve os ids internos (leagues.id / seasons.id) antes de gravar.
+async function syncTopScorers(leagueApiId: number, seasonYear: number): Promise<void> {
   try {
-    logger.info({ leagueId, season }, 'Sincronizando artilheiros...');
+    const league = await getLeagueByApiId(leagueApiId);
+    if (!league) return;
 
-    const data = await footballApi.getTopScorers(leagueId, season);
+    logger.info({ leagueApiId, seasonYear }, 'Sincronizando artilheiros...');
+
+    const data = await footballApi.getTopScorers(leagueApiId, seasonYear);
 
     if (!data || !data.response) {
       logger.warn('Nenhum dado de artilheiros recebido');
       return;
     }
+
+    const seasonRow = await getOrCreateSeason(league.id, seasonYear);
 
     for (const scorerData of data.response) {
       const player = await getPlayerByApiId(scorerData.player.id);
@@ -745,8 +722,8 @@ async function syncTopScorers(leagueId: number, season: number): Promise<void> {
       if (!player || !team) continue;
 
       await upsertTopScorer({
-        league_id: leagueId,
-        season_id: season,
+        league_id: league.id,
+        season_id: seasonRow.id,
         player_id: player.id,
         team_id: team.id,
         goals: scorerData.statistics[0].goals.total,
@@ -802,20 +779,17 @@ async function mainLoop(): Promise<void> {
     }
   }, SYNC_UPCOMING_MATCHES_INTERVAL * 1000);
 
-  // Intervalo para classificação
+  // Intervalo para classificação — itera as ligas cadastradas no banco
+  // (não as 10 primeiras retornadas pela API, que mudam a cada chamada)
   setInterval(async () => {
     try {
-      // Sincronizar classificação das ligas principais
-      const leagues = await footballApi.getLeagues();
+      const dbLeagues = await getAllDbLeagues();
 
-      if (leagues && leagues.response) {
-        for (const leagueData of leagues.response.slice(0, 10)) {
-          const season = leagueData.seasons?.[0]?.year;
-          if (season) {
-            await syncStandings(leagueData.league.id, season);
-            await syncTopScorers(leagueData.league.id, season);
-          }
-        }
+      for (const league of dbLeagues) {
+        if (!league.api_id) continue;
+        const season = league.season || new Date().getFullYear();
+        await syncStandings(league.api_id, season);
+        await syncTopScorers(league.api_id, season);
       }
 
       logger.info('Classificação sincronizada');

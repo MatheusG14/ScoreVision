@@ -8,8 +8,10 @@ import {
   getAllLeagues,
   getLeagueById,
   getLeaguesByCountry,
+  getSeasonsByLeague,
 } from '../db/models/leagues';
-import { getStandings, getTopScorers } from '../db/models/statistics';
+import { getTopScorers } from '../db/models/statistics';
+import { resolveClassificacao, formatoClassificacao, seasonYearForLeague } from '../services/standingsSync';
 import { sendError } from '../utils/errors';
 
 // Schema de validação
@@ -63,6 +65,8 @@ export default async function leaguesRoutes(fastify: FastifyInstance) {
   });
 
   // Buscar classificação de um campeonato
+  // ?season= aceita o ANO da temporada (ex.: 2025), não o id interno.
+  // A resposta inclui `meta` com status, fonte e data de atualização.
   fastify.get('/:id/standings', async (
     request: FastifyRequest<{ Params: { id: number }; Querystring: { season?: number } }>,
     reply
@@ -77,15 +81,15 @@ export default async function leaguesRoutes(fastify: FastifyInstance) {
         return sendError(reply, 404, 'Campeonato não encontrado');
       }
 
-      // Se não passar season, usar a temporada atual
-      const seasonId = season || league.current_season_id;
+      const resultado = await resolveClassificacao(league, season);
 
-      if (!seasonId) {
-        return sendError(reply, 400, 'Temporada não especificada');
-      }
-
-      const standings = await getStandings(id, seasonId);
-      return reply.send({ standings });
+      return reply.send({
+        standings: resultado.standings,
+        meta: {
+          ...resultado.meta,
+          format: formatoClassificacao(league),
+        },
+      });
     } catch (error) {
       fastify.log.error(error);
       return sendError(reply, 500, 'Erro ao buscar classificação');
@@ -107,13 +111,16 @@ export default async function leaguesRoutes(fastify: FastifyInstance) {
         return sendError(reply, 404, 'Campeonato não encontrado');
       }
 
-      const seasonId = season || league.current_season_id;
+      // ?season= é o ANO da temporada; resolve para o id interno em seasons
+      const year = season || league.season || seasonYearForLeague(league);
+      const seasons = await getSeasonsByLeague(id);
+      const seasonRow = seasons.find((s) => s.year === year);
 
-      if (!seasonId) {
-        return sendError(reply, 400, 'Temporada não especificada');
+      if (!seasonRow) {
+        return reply.send({ topScorers: [] });
       }
 
-      const topScorers = await getTopScorers(id, seasonId);
+      const topScorers = await getTopScorers(id, seasonRow.id);
       return reply.send({ topScorers });
     } catch (error) {
       fastify.log.error(error);

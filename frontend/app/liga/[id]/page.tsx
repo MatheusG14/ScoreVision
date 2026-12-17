@@ -5,13 +5,11 @@ import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import {
   getLeagueById,
-  getLeagueStandings,
   getLeagueTopScorers,
   getMatchesByLeague,
   getTeams,
   League,
   Match,
-  Standing,
   Team,
   TopScorer,
 } from '@/lib/api'
@@ -20,9 +18,9 @@ import Escudo from '@/components/Escudo'
 import { Tabs } from '@/components/ui/Tabs'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState'
-import { ClassificacaoTable } from '@/components/ClassificacaoTable'
+import { SecaoClassificacao } from '@/components/SecaoClassificacao'
 import { useFavoritos } from '@/lib/favorites'
-import { USE_MOCK, mockClassificacao, mockLeagues, mockMatchesHoje, mockTeams } from '@/lib/mock/data'
+import { USE_MOCK, mockLeagues, mockMatchesHoje, mockTeams } from '@/lib/mock/data'
 
 type TabType = 'jogos' | 'classificacao' | 'artilheiros' | 'times'
 
@@ -34,7 +32,6 @@ export default function LigaPage() {
 
   const [league, setLeague] = useState<League | null>(null)
   const [matches, setMatches] = useState<Match[]>([])
-  const [standings, setStandings] = useState<Standing[]>([])
   const [scorers, setScorers] = useState<TopScorer[]>([])
   const [teams, setTeams] = useState<Team[]>([])
   const [activeTab, setActiveTab] = useState<TabType>('jogos')
@@ -58,20 +55,16 @@ export default function LigaPage() {
         ? Promise.resolve({ matches: mockMatchesHoje.filter((m) => m.league_id === ligaId) })
         : getMatchesByLeague(ligaId).catch(() => ({ matches: [] })),
       USE_MOCK
-        ? Promise.resolve({ standings: mockClassificacao(ligaId) })
-        : getLeagueStandings(ligaId).catch(() => ({ standings: [] })),
-      USE_MOCK
         ? Promise.resolve({ topScorers: [] })
         : getLeagueTopScorers(ligaId).catch(() => ({ topScorers: [] })),
       USE_MOCK
         ? Promise.resolve({ teams: Object.values(mockTeams).filter((t) => t.country === 'Brasil') })
         : getTeams().catch(() => ({ teams: [] })),
     ])
-      .then(([ligaData, matchesData, standingsData, scorersData, teamsData]) => {
+      .then(([ligaData, matchesData, scorersData, teamsData]) => {
         if (!mounted) return
         setLeague(ligaData.league)
         setMatches(matchesData.matches || [])
-        setStandings(standingsData.standings || [])
         setScorers(scorersData.topScorers || [])
         setTeams(teamsData.teams || [])
       })
@@ -179,7 +172,7 @@ export default function LigaPage() {
 
         {activeTab === 'classificacao' && (
           <div className="mt-4">
-            <ClassificacaoTable standings={standings} />
+            <SecaoClassificacao league={league} />
           </div>
         )}
 

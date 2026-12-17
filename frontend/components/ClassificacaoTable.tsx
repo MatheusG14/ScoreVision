@@ -176,13 +176,13 @@ export function ClassificacaoTable({ standings, loading, zonas = ZONAS_PADRAO, t
                     <span
                       className={cn(
                         'inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold',
-                        s.position <= 4
-                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
-                          : s.position >= (standings.length - 3)
+                        zona
+                          ? zona.label === 'Rebaixamento'
                             ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                            : 'text-gray-600 dark:text-slate-400',
-                        zona && zona.label === 'Rebaixamento' && 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300',
-                        zona && zona.label === 'Libertadores' && 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                            : /Libertadores|Champions|Promo|Liguilla|Classifica|Oitavas|Liga Europa|Sul-Americana|Pré/i.test(zona.label)
+                              ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                              : 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300'
+                          : 'text-gray-600 dark:text-slate-400'
                       )}
                     >
                       {s.position}

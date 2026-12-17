@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { getLeagueStandings, getLeagues, League } from '@/lib/api'
-import { ClassificacaoTable } from '@/components/ClassificacaoTable'
+import { getLeagues, League } from '@/lib/api'
 import Escudo from '@/components/Escudo'
 import { Chip } from '@/components/ui/Chip'
-import { ErrorState } from '@/components/ui/EmptyState'
-import { useFavoritos } from '@/lib/favorites'
-import { USE_MOCK, mockClassificacao, mockLeagues } from '@/lib/mock/data'
+import { SecaoClassificacao } from '@/components/SecaoClassificacao'
+import { USE_MOCK, mockLeagues } from '@/lib/mock/data'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -16,15 +14,11 @@ interface Props {
   temporada?: number
 }
 
-/** Visão completa de classificação: seletor de liga/temporada + tabela */
+/** Visão completa de classificação: seletor de liga/temporada + seção de dados */
 export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
   const [leagues, setLeagues] = useState<League[]>([])
   const [ligaId, setLigaId] = useState<number | undefined>(ligaIdProp)
   const [temporadaSel, setTemporadaSel] = useState<number | undefined>(temporada)
-  const [standings, setStandings] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
-  const { favoritos, isTimeFavorito } = useFavoritos()
 
   useEffect(() => {
     const fetch = USE_MOCK ? Promise.resolve({ leagues: mockLeagues }) : getLeagues()
@@ -37,22 +31,8 @@ export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
       .catch(() => {})
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    if (!ligaId) return
-    setLoading(true)
-    setError(false)
-    const fetch = USE_MOCK
-      ? Promise.resolve({ standings: mockClassificacao(ligaId) })
-      : getLeagueStandings(ligaId, temporadaSel)
-    fetch
-      .then((d) => setStandings(d.standings || []))
-      .catch(() => setError(true))
-      .finally(() => setLoading(false))
-  }, [ligaId, temporadaSel])
-
   const ligaAtual = leagues.find((l) => l.id === ligaId)
   const temporadas = ligaAtual?.season ? [ligaAtual.season, ligaAtual.season - 1] : []
-  const timeFavorito = standings.find((s) => isTimeFavorito(s.team_id))?.team_id
 
   return (
     <div className="space-y-4">
@@ -100,15 +80,7 @@ export function ClassificacaoView({ ligaId: ligaIdProp, temporada }: Props) {
         )}
       </div>
 
-      {error ? (
-        <ErrorState message="Não foi possível carregar a classificação." onRetry={() => setTemporadaSel((t) => t)} />
-      ) : (
-        <ClassificacaoTable
-          standings={standings}
-          loading={loading}
-          timeFavoritoId={timeFavorito}
-        />
-      )}
+      <SecaoClassificacao league={ligaAtual ?? null} temporada={temporadaSel} />
     </div>
   )
 }
